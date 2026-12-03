@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -37,6 +38,7 @@
       color: #475569;
       font-weight: 500;
     }
+
     .tab-inactive:hover {
       background-color: #f1f5f9;
       color: #0b2545;
@@ -48,10 +50,12 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(11, 37, 69, 0.14);
       transition: all 0.15s ease;
     }
+
     .btn-bevel:hover {
       background: linear-gradient(180deg, #ffffff 0%, #d8e4f2 100%);
       border-color: #1d5fa7;
     }
+
     .btn-bevel:active {
       background: #d8e4f2;
       transform: translateY(0.5px);
@@ -62,6 +66,7 @@
       opacity: 0;
       transition: opacity 0.15s ease;
     }
+
     .help-wrap:hover .help-tooltip,
     .help-wrap:focus-within .help-tooltip {
       visibility: visible;
@@ -84,6 +89,7 @@
         opacity: 0.72;
         transform: translateY(4px) scale(0.992);
       }
+
       100% {
         opacity: 1;
         transform: translateY(0) scale(1);
@@ -95,10 +101,13 @@
     }
 
     @keyframes statusPing {
-      0%, 100% {
+
+      0%,
+      100% {
         transform: scale(1);
         opacity: 0.9;
       }
+
       50% {
         transform: scale(1.45);
         opacity: 0.35;
@@ -116,34 +125,982 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 14px rgba(3, 12, 26, 0.35);
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
+
     .header-glass-pill:hover,
     .header-glass-pill:focus-within {
       border-color: rgba(245, 183, 0, 0.65);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 4px 18px rgba(245, 183, 0, 0.12);
     }
+
+
+    /* ==========================================
+   IMPRINET — REDESIGN CORPORATIVO HÍBRIDO
+   Etapa 1: acabamento visual
+   ========================================== */
+
+    :root {
+      --impri-navy: #0b2545;
+      --impri-blue: #134074;
+      --impri-accent: #1d5fa7;
+      --impri-gold: #f5b700;
+      --impri-surface: #ffffff;
+      --impri-background: #f4f7fb;
+      --impri-border: #dbe4ee;
+      --impri-text: #24364b;
+      --impri-muted: #64748b;
+    }
+
+    /* Fundo institucional */
+    body {
+      background:
+        radial-gradient(ellipse at 15% 10%,
+          rgba(29, 95, 167, 0.32),
+          transparent 42%),
+        linear-gradient(145deg,
+          #0b2545 0%,
+          #091d36 55%,
+          #071629 100%);
+      color: var(--impri-text);
+    }
+
+    /* Rede 3D — maior destaque visual */
+    #bgThreeCanvas {
+      opacity: 0.58 !important;
+    }
+
+    #headerThreeCanvas {
+      opacity: 0.42 !important;
+    }
+
+    /* Cabeçalho institucional */
+    header {
+      border-bottom-width: 3px;
+      border-bottom-color: var(--impri-gold);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+    }
+
+    /* Controles superiores */
+    .header-glass-pill {
+      background: rgba(7, 25, 47, 0.55);
+      border-color: rgba(148, 177, 210, 0.22);
+      border-radius: 10px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+      backdrop-filter: blur(10px);
+    }
+
+    .header-glass-pill:hover,
+    .header-glass-pill:focus-within {
+      border-color: rgba(245, 183, 0, 0.55);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.16);
+    }
+
+    /* Janela principal */
+    #printerModalCard {
+      max-width: 1280px;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 14px;
+      box-shadow:
+        0 24px 65px rgba(0, 0, 0, 0.30),
+        0 4px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .glass-window {
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+
+    /* Layout ampliado com fotografia real da impressora */
+    .printer-detail-layout {
+      display: grid;
+      grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.15fr);
+      align-items: stretch;
+      min-width: 0;
+    }
+
+    .printer-preview-panel {
+      min-width: 0;
+      min-height: 100%;
+      padding: 26px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      background:
+        radial-gradient(ellipse at 50% 48%, rgba(255,255,255,.98), rgba(226,235,245,.92) 70%),
+        #e8eef6;
+      border-right: 1px solid #d4deea;
+      border-radius: 0 0 0 13px;
+    }
+
+    .printer-preview-heading {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .printer-preview-kicker {
+      color: #64748b;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .16em;
+    }
+
+    .printer-preview-brand {
+      color: #134074;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+
+    .printer-preview-stage {
+      width: 100%;
+      min-height: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .printer-preview-image {
+      display: block;
+      width: 100%;
+      max-width: 490px;
+      height: 440px;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 18px rgba(11, 37, 69, .17));
+      transition: opacity .2s ease, transform .3s ease;
+    }
+
+    .printer-preview-image:hover {
+      transform: scale(1.035);
+    }
+
+    .printer-preview-caption {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .printer-preview-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, .13);
+    }
+
+    #printerForm {
+      min-width: 0;
+      border-radius: 0 0 13px 0;
+    }
+
+    @media (max-width: 900px) {
+      .printer-detail-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .printer-preview-panel {
+        min-height: 0;
+        padding: 18px;
+        border-right: 0;
+        border-bottom: 1px solid #d4deea;
+        border-radius: 0;
+      }
+
+      .printer-preview-stage {
+        min-height: 260px;
+      }
+
+      .printer-preview-image {
+        height: 280px;
+        max-width: 380px;
+      }
+
+      #printerForm {
+        border-radius: 0 0 13px 13px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .printer-preview-panel {
+        padding: 14px;
+      }
+
+      .printer-preview-stage {
+        min-height: 210px;
+      }
+
+      .printer-preview-image {
+        height: 230px;
+      }
+    }
+
+    /* Vitrine inteligente da impressora */
+    .printer-preview-stage {
+      position: relative;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at center, rgba(255,255,255,.98), rgba(225,235,247,.65) 72%);
+      border: 1px solid rgba(148, 176, 207, .28);
+      border-radius: 12px;
+    }
+
+    .printer-preview-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 17px;
+      overflow: hidden;
+      padding: 24px;
+      text-align: center;
+      transition: opacity .35s ease, transform .35s ease;
+    }
+
+    .printer-preview-placeholder::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 20%,
+        rgba(255,255,255,.55) 48%,
+        transparent 75%
+      );
+      transform: translateX(-120%);
+      pointer-events: none;
+    }
+
+    .printer-preview-stage.is-loading .printer-preview-placeholder::before {
+      animation: printerScan 1.5s ease-in-out infinite;
+    }
+
+    .printer-preview-placeholder-icon {
+      position: relative;
+      z-index: 1;
+      width: 112px;
+      height: 112px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(35, 105, 175, .22);
+      border-radius: 28px;
+      background: rgba(255,255,255,.72);
+      box-shadow: 0 12px 35px rgba(30,75,125,.09);
+      color: #2866a4;
+      transition: transform .4s ease, box-shadow .4s ease;
+    }
+
+    .printer-preview-placeholder-icon svg {
+      width: 66px;
+      height: 66px;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .printer-icon-light {
+      fill: #22c55e;
+      stroke: none;
+    }
+
+    .printer-preview-orbit {
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      border: 1px solid rgba(37, 99, 165, .10);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .orbit-two {
+      width: 260px;
+      height: 260px;
+      border-style: dashed;
+      border-color: rgba(37, 99, 165, .10);
+    }
+
+    .printer-preview-status {
+      position: relative;
+      z-index: 1;
+      color: #174879;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .18em;
+    }
+
+    .printer-preview-message {
+      position: relative;
+      z-index: 1;
+      max-width: 280px;
+      margin: 0;
+      color: #71839a;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .printer-preview-decoration {
+      display: flex;
+      gap: 6px;
+      margin-top: 3px;
+    }
+
+    .printer-preview-decoration span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #9bb4d0;
+    }
+
+    .printer-preview-decoration span:nth-child(2) {
+      background: #367bb9;
+    }
+
+    .printer-preview-stage.is-loading .printer-preview-placeholder-icon {
+      animation: printerPulse 1.2s ease-in-out infinite;
+      box-shadow: 0 0 35px rgba(37, 119, 205, .22);
+    }
+
+    .printer-preview-stage.is-loading .printer-preview-status {
+      animation: printerTextPulse 1s ease-in-out infinite;
+    }
+
+    .printer-preview-stage.is-loading .printer-preview-decoration span {
+      animation: printerDots .9s ease-in-out infinite alternate;
+    }
+
+    .printer-preview-stage.is-loading .printer-preview-decoration span:nth-child(2) {
+      animation-delay: .2s;
+    }
+
+    .printer-preview-stage.is-loading .printer-preview-decoration span:nth-child(3) {
+      animation-delay: .4s;
+    }
+
+    .printer-preview-stage.has-image .printer-preview-placeholder {
+      opacity: 0;
+      transform: scale(.94);
+      pointer-events: none;
+    }
+
+    .printer-preview-stage.has-image .printer-preview-image {
+      animation: printerReveal .8s cubic-bezier(.2,.75,.25,1) both;
+    }
+
+    .printer-preview-stage.has-image .printer-preview-image:hover {
+      transform: scale(1.035);
+    }
+
+    @keyframes printerScan {
+      to { transform: translateX(120%); }
+    }
+
+    @keyframes printerPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    @keyframes printerTextPulse {
+      0%, 100% { opacity: .65; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes printerDots {
+      from { opacity: .3; transform: translateY(0); }
+      to { opacity: 1; transform: translateY(-4px); }
+    }
+
+    @keyframes printerReveal {
+      from {
+        opacity: 0;
+        transform: scale(.88) translateY(14px);
+        filter: blur(8px) drop-shadow(0 18px 18px rgba(11,37,69,.17));
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: blur(0) drop-shadow(0 18px 18px rgba(11,37,69,.17));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .printer-preview-stage *,
+      .printer-preview-stage *::before {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
+    /* Modo de visualização do histórico */
+    .printer-detail-layout.is-history-mode {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .printer-detail-layout.is-history-mode .printer-preview-panel {
+      display: none;
+    }
+
+    .printer-detail-layout.is-history-mode #printerForm {
+      grid-column: 1 / -1;
+      border-radius: 0 0 13px 13px;
+    }
+    /* Barra de título da janela */
+    #printerModalCard>div:first-child {
+      border-radius: 13px 13px 0 0;
+      padding: 15px 20px;
+      border-bottom-width: 3px;
+    }
+
+    /* Formulário */
+    #printerForm {
+      padding: 22px;
+      background: var(--impri-background);
+      border-radius: 0 0 13px 13px;
+    }
+
+    #tabPanelDados,
+    #tabPanelHistorico {
+      background: var(--impri-surface);
+      border-color: var(--impri-border);
+      border-radius: 0 10px 10px 10px;
+      padding: 20px;
+      box-shadow: 0 3px 12px rgba(11, 37, 69, 0.045);
+    }
+
+    /* Abas */
+    .tab-active {
+      background: #ffffff;
+      color: var(--impri-navy);
+      border-top: 3px solid var(--impri-gold);
+      border-left: 1px solid var(--impri-border);
+      border-right: 1px solid var(--impri-border);
+      border-radius: 8px 8px 0 0;
+      font-weight: 700;
+    }
+
+    .tab-inactive {
+      background: #eaf0f6;
+      color: var(--impri-muted);
+      border: 1px solid transparent;
+      border-radius: 8px 8px 0 0;
+    }
+
+    .tab-inactive:hover {
+      background: #ffffff;
+      color: var(--impri-blue);
+    }
+
+    /* Campos de formulário */
+    #printerForm input,
+    #printerForm select {
+      min-height: 37px;
+      border-radius: 7px;
+      border-color: #d4deea;
+      transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease,
+        background 0.18s ease;
+    }
+
+    #printerForm input:focus,
+    #printerForm select:focus {
+      border-color: var(--impri-accent);
+      box-shadow: 0 0 0 3px rgba(29, 95, 167, 0.11);
+      outline: none;
+    }
+
+    #printerForm input[readonly] {
+      background: #edf2f7;
+      color: #52657b;
+    }
+
+    /* Área de endereço IP */
+    #printerForm #enderecoIp {
+      border-radius: 6px;
+    }
+
+    /* Botões */
+    .btn-bevel {
+      background: #ffffff;
+      border: 1px solid #d4deea;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(11, 37, 69, 0.06);
+      transition: all 0.18s ease;
+    }
+
+    .btn-bevel:hover {
+      background: #f0f5fa;
+      border-color: var(--impri-accent);
+      box-shadow: 0 4px 10px rgba(11, 37, 69, 0.10);
+      transform: translateY(-1px);
+    }
+
+    .btn-bevel:active {
+      transform: translateY(0);
+    }
+
+    /* Botões de ação do formulário */
+    #formActionButtons {
+      padding-top: 5px;
+    }
+
+    #formActionButtons button {
+      min-width: 112px;
+      min-height: 38px;
+      border-radius: 8px;
+    }
+
+    /* Histórico */
+    #printerHistoryList {
+      scrollbar-width: thin;
+      scrollbar-color: #cbd5e1 transparent;
+    }
+
+    /* Responsividade */
+    @media (max-width: 640px) {
+      #printerModalCard {
+        max-width: 100%;
+        border-radius: 11px;
+      }
+
+      #printerForm {
+        padding: 13px;
+      }
+
+      #tabPanelDados,
+      #tabPanelHistorico {
+        padding: 13px;
+      }
+
+      #printerForm .grid.grid-cols-12 {
+        row-gap: 6px;
+      }
+
+      #formActionButtons {
+        gap: 10px;
+      }
+
+      #formActionButtons button {
+        flex: 1;
+      }
+    }
+
+    /* Acessibilidade: respeita preferência por movimento reduzido */
+    @media (prefers-reduced-motion: reduce) {
+
+      .card-animate-in,
+      .status-led-ring {
+        animation: none !important;
+      }
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ==========================================
+   IMPRINET — ACABAMENTO DO CABEÇALHO
+   ========================================== */
+
+    /* Painéis dos seletores */
+    header .header-glass-pill {
+      border: 1px solid rgba(148, 177, 210, 0.32);
+      border-radius: 12px;
+      padding: 9px 11px;
+      background: rgba(7, 25, 47, 0.76);
+      box-shadow:
+        0 5px 16px rgba(0, 0, 0, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    header .header-glass-pill:hover {
+      border-color: rgba(245, 183, 0, 0.55);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    /* Seletores */
+    header .header-glass-pill select {
+      min-height: 34px;
+      border-radius: 7px;
+      border-color: rgba(148, 177, 210, 0.30);
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    header .header-glass-pill select:focus {
+      outline: none;
+      border-color: #f5b700;
+      box-shadow: 0 0 0 3px rgba(245, 183, 0, 0.14);
+    }
+
+    /* Botões superiores */
+    #btnTechnicianIdentity,
+    #btnHistoricoGeral,
+    #btnCloudConfig {
+      min-height: 36px;
+      border-radius: 9px;
+      padding: 7px 12px;
+      box-shadow: 0 3px 9px rgba(0, 0, 0, 0.13);
+      transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        border-color 0.18s ease;
+    }
+
+    #btnTechnicianIdentity:hover,
+    #btnHistoricoGeral:hover,
+    #btnCloudConfig:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 13px rgba(0, 0, 0, 0.22);
+    }
+
+    /* Botões de gerenciamento */
+    #btnAddSetor,
+    #btnAddSubsetor,
+    #btnAddImpressora,
+    #btnDeleteImpressora,
+    #btnRelatorioTecnico {
+      min-height: 34px;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+      transition:
+        transform 0.18s ease,
+        filter 0.18s ease,
+        box-shadow 0.18s ease;
+    }
+
+    #btnAddSetor:hover,
+    #btnAddSubsetor:hover,
+    #btnAddImpressora:hover,
+    #btnDeleteImpressora:hover,
+    #btnRelatorioTecnico:hover {
+      filter: brightness(1.10);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    #btnAddSetor:active,
+    #btnAddSubsetor:active,
+    #btnAddImpressora:active,
+    #btnDeleteImpressora:active,
+    #btnRelatorioTecnico:active {
+      transform: translateY(0);
+    }
+
+    /* Foco acessível */
+    header button:focus-visible,
+    header select:focus-visible {
+      outline: 2px solid #f5b700;
+      outline-offset: 3px;
+    }
+
+    /* Ajustes para telas menores */
+    @media (max-width: 640px) {
+      header .header-glass-pill {
+        padding: 8px;
+      }
+
+      #btnTechnicianIdentity,
+      #btnHistoricoGeral,
+      #btnCloudConfig {
+        font-size: 11px;
+      }
+    }
+
+
+    /* ==========================================
+   IMPRINET — ACABAMENTO DO MODAL
+   ========================================== */
+
+    /* Área do endereço IP */
+    #printerForm .grid:has(> label[for="enderecoIp"]) {
+      border: 1px solid rgba(185, 28, 28, 0.35) !important;
+      border-left: 4px solid #b91c1c !important;
+      border-radius: 9px !important;
+      background: linear-gradient(110deg, #fff7f7, #fffafa) !important;
+      padding: 10px 11px !important;
+      box-shadow: 0 2px 8px rgba(185, 28, 28, 0.06);
+    }
+
+    #enderecoIp {
+      min-height: 36px;
+      border-radius: 7px !important;
+      border-color: #e2b6b6 !important;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #enderecoIp:focus {
+      border-color: #b91c1c !important;
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.10);
+    }
+
+    /* Ações rápidas do IP */
+    #btnCopyIp,
+    #btnOpenWebIp {
+      min-height: 34px;
+      border-radius: 7px !important;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+
+    #btnCopyIp:hover,
+    #btnOpenWebIp:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+    }
+
+    /* Seletor de situação */
+    #situacao {
+      min-height: 36px;
+      border-radius: 8px !important;
+      font-weight: 700;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    #situacao:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(29, 95, 167, 0.12);
+    }
+
+    /* Botões Salvar e Cancelar */
+    #formActionButtons {
+      padding-top: 8px !important;
+      gap: 12px !important;
+    }
+
+    #btnSalvar,
+    #btnCancelar {
+      min-width: 116px;
+      min-height: 40px;
+      border-radius: 9px !important;
+      font-weight: 700;
+      box-shadow: 0 3px 9px rgba(11, 37, 69, 0.09);
+      transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        filter 0.18s ease;
+    }
+
+    #btnSalvar:hover,
+    #btnCancelar:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(11, 37, 69, 0.14);
+      filter: brightness(1.02);
+    }
+
+    #btnSalvar:active,
+    #btnCancelar:active {
+      transform: translateY(0);
+    }
+
+    /* Foco acessível */
+    #printerModalCard button:focus-visible,
+    #printerModalCard input:focus-visible,
+    #printerModalCard select:focus-visible {
+      outline: 2px solid #1d5fa7;
+      outline-offset: 2px;
+    }
+
+    /* Responsividade */
+    @media (max-width: 640px) {
+      #formActionButtons {
+        gap: 9px !important;
+      }
+
+      #btnSalvar,
+      #btnCancelar {
+        min-width: 0;
+        flex: 1;
+      }
+    }
+
+
+    /* ==========================================
+   IMPRINET — INDICADORES DE SITUAÇÃO
+   ========================================== */
+
+    /* Base do seletor */
+    #situacao {
+      min-height: 38px;
+      padding-left: 12px !important;
+      border-width: 1px !important;
+      border-radius: 9px !important;
+      font-size: 12px;
+      font-weight: 800 !important;
+      letter-spacing: 0.15px;
+      cursor: pointer;
+      transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    /* NÃO REVISADA — vermelho */
+    #situacao.bg-rose-50 {
+      background: linear-gradient(135deg, #fff1f2, #ffe4e6) !important;
+      color: #991b1b !important;
+      border-color: #f87171 !important;
+      box-shadow: inset 3px 0 0 #dc2626;
+    }
+
+    /* REVISADA — verde */
+    #situacao.bg-emerald-50 {
+      background: linear-gradient(135deg, #f0fdf4, #dcfce7) !important;
+      color: #166534 !important;
+      border-color: #4ade80 !important;
+      box-shadow: inset 3px 0 0 #16a34a;
+    }
+
+    /* AGUARDANDO PEÇAS — âmbar */
+    #situacao.bg-amber-50 {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7) !important;
+      color: #92400e !important;
+      border-color: #fbbf24 !important;
+      box-shadow: inset 3px 0 0 #d97706;
+    }
+
+    /* Indicador luminoso */
+    #situacaoLedCore {
+      width: 11px;
+      height: 11px;
+      box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.13);
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #situacaoLedPing {
+      opacity: 0.45;
+      transition: background-color 0.2s ease;
+    }
+
+    /* Opções do seletor */
+    #situacao option {
+      background-color: #ffffff;
+      font-weight: 700;
+      padding: 8px;
+    }
+
+    /* Foco */
+    #situacao:focus-visible {
+      outline: 2px solid #1d5fa7;
+      outline-offset: 3px;
+    }
+
+
+/* ==========================================
+   IMPRINET — INDICADORES DE SITUAÇÃO
+   ========================================== */
+
+/* Base do seletor */
+#situacao {
+  min-height: 38px;
+  padding-left: 12px !important;
+  border-width: 1px !important;
+  border-radius: 9px !important;
+  font-size: 12px;
+  font-weight: 800 !important;
+  letter-spacing: 0.15px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* NÃO REVISADA — vermelho */
+#situacao.bg-rose-50 {
+  background: linear-gradient(135deg, #fff1f2, #ffe4e6) !important;
+  color: #991b1b !important;
+  border-color: #f87171 !important;
+  box-shadow: inset 3px 0 0 #dc2626;
+}
+
+/* REVISADA — verde */
+#situacao.bg-emerald-50 {
+  background: linear-gradient(135deg, #f0fdf4, #dcfce7) !important;
+  color: #166534 !important;
+  border-color: #4ade80 !important;
+  box-shadow: inset 3px 0 0 #16a34a;
+}
+
+/* AGUARDANDO PEÇAS — âmbar */
+#situacao.bg-amber-50 {
+  background: linear-gradient(135deg, #fffbeb, #fef3c7) !important;
+  color: #92400e !important;
+  border-color: #fbbf24 !important;
+  box-shadow: inset 3px 0 0 #d97706;
+}
+
+/* Indicador luminoso */
+#situacaoLedCore {
+  width: 11px;
+  height: 11px;
+  box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.13);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#situacaoLedPing {
+  opacity: 0.45;
+  transition: background-color 0.2s ease;
+}
+
+/* Opções do seletor */
+#situacao option {
+  background-color: #ffffff;
+  font-weight: 700;
+  padding: 8px;
+}
+
+/* Foco */
+#situacao:focus-visible {
+  outline: 2px solid #1d5fa7;
+  outline-offset: 3px;
+}
+
   </style>
 </head>
+
 <body class="min-h-screen flex flex-col text-slate-800 relative">
 
   <!-- Canvas 3D Three.js ao fundo -->
   <canvas id="bgThreeCanvas" aria-hidden="true" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
   <!-- Barra superior institucional ImpriNet - Detran Tocantins -->
-  <header class="relative z-10 w-full bg-gradient-to-r from-[#061529]/95 via-[#0b2545]/92 to-[#061529]/95 text-slate-100 border-b-2 border-[#f5b700] shadow-[0_10px_30px_rgba(4,14,28,0.65)] overflow-hidden">
-    <canvas id="headerThreeCanvas" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none opacity-85"></canvas>
-    <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent via-[#07192f]/25 to-[#061529]/65 pointer-events-none"></div>
+  <header
+    class="relative z-10 w-full bg-gradient-to-r from-[#061529]/95 via-[#0b2545]/92 to-[#061529]/95 text-slate-100 border-b-2 border-[#f5b700] shadow-[0_10px_30px_rgba(4,14,28,0.65)] overflow-hidden">
+    <canvas id="headerThreeCanvas" aria-hidden="true"
+      class="absolute inset-0 w-full h-full pointer-events-none opacity-85"></canvas>
+    <div aria-hidden="true"
+      class="absolute inset-0 bg-gradient-to-b from-transparent via-[#07192f]/25 to-[#061529]/65 pointer-events-none">
+    </div>
 
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-3 space-y-2.5">
       <!-- Linha 1: Identidade ImpriNet + Resumo rápido do parque + Técnico + Histórico + Status Firebase -->
       <div class="flex items-center justify-between gap-3 flex-wrap">
         <div class="flex items-center gap-3 min-w-0">
-          <a href="#" onclick="return false;" aria-label="ImpriNet" class="inline-flex items-center select-none shrink-0 group">
-            <svg
-              viewBox="0 0 340 116"
+          <a href="#" onclick="return false;" aria-label="ImpriNet"
+            class="inline-flex items-center select-none shrink-0 group">
+            <svg viewBox="0 0 340 116"
               class="h-10 sm:h-11 w-auto overflow-visible drop-shadow-[0_3px_10px_rgba(0,0,0,0.55)] transition-transform duration-200 group-hover:scale-[1.02]"
-              role="img"
-              aria-label="Logotipo ImpriNet"
-            >
+              role="img" aria-label="Logotipo ImpriNet">
               <defs>
                 <linearGradient id="imprinetTopBlue" x1="0%" y1="100%" x2="100%" y2="0%">
                   <stop offset="0%" stop-color="#0284c7" stop-opacity="0.15" />
@@ -169,22 +1126,19 @@
 
               <path
                 d="M 102 36 C 158 3, 264 -5, 296 25 C 300 29, 301 34, 299 38 C 296 21, 257 7, 200 12 C 154 16, 120 28, 102 36 Z"
-                fill="url(#imprinetTopBlue)"
-              />
+                fill="url(#imprinetTopBlue)" />
               <path
                 d="M 156 25 C 208 7, 278 7, 293 27 C 298 34, 294 44, 285 51 L 271 51 C 280 42, 283 32, 275 25 C 258 12, 200 15, 156 25 Z"
-                fill="url(#imprinetTopGold)"
-              />
+                fill="url(#imprinetTopGold)" />
               <path
                 d="M 52 75 C 36 97, 48 113, 86 111 C 126 109, 168 91, 188 75 C 162 91, 122 102, 88 101 C 62 100, 55 89, 65 75 Z"
-                fill="url(#imprinetBottomGreen)"
-              />
+                fill="url(#imprinetBottomGreen)" />
               <path
                 d="M 73 75 C 64 91, 75 101, 105 99 C 136 97, 168 85, 185 74 C 162 86, 132 93, 106 93 C 83 93, 76 85, 78 75 Z"
-                fill="url(#imprinetBottomSweep)"
-              />
+                fill="url(#imprinetBottomSweep)" />
 
-              <g font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="45" letter-spacing="-1.4">
+              <g font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="45"
+                letter-spacing="-1.4">
                 <text x="58" y="72" fill="#ffffff">Impr</text>
                 <rect x="163" y="39" width="10" height="33" rx="2" fill="#ffffff" />
                 <path d="M 163 26.5 L 174.5 26.5 L 172.5 33.5 L 161 33.5 Z" fill="#f5b700" />
@@ -194,7 +1148,8 @@
           </a>
 
           <div class="hidden md:flex items-center gap-2.5 pl-3 border-l border-[#1d5fa7]/60">
-            <span class="px-2.5 py-0.5 rounded text-[11px] font-bold tracking-wider uppercase whitespace-nowrap bg-[#134074]/90 text-[#f5b700] border border-[#f5b700]/45">
+            <span
+              class="px-2.5 py-0.5 rounded text-[11px] font-bold tracking-wider uppercase whitespace-nowrap bg-[#134074]/90 text-[#f5b700] border border-[#f5b700]/45">
               Detran-TO
             </span>
             <span id="headerParkSummary" class="text-xs sm:text-[13px] text-slate-200 font-medium whitespace-nowrap">
@@ -204,37 +1159,28 @@
         </div>
 
         <div class="flex items-center gap-2 shrink-0 flex-wrap">
-          <button
-            type="button"
-            id="btnTechnicianIdentity"
-            title="Definir nome do técnico responsável pelas alterações"
-            class="inline-flex items-center gap-1.5 text-xs text-slate-100 hover:text-[#f5b700] bg-[#134074]/90 hover:bg-[#1d5fa7] border border-[#2b6cb0] rounded-full px-3 py-1.5 transition cursor-pointer"
-          >
+          <button type="button" id="btnTechnicianIdentity" title="Definir nome do técnico responsável pelas alterações"
+            class="inline-flex items-center gap-1.5 text-xs text-slate-100 hover:text-[#f5b700] bg-[#134074]/90 hover:bg-[#1d5fa7] border border-[#2b6cb0] rounded-full px-3 py-1.5 transition cursor-pointer">
             <span>👤</span>
             <span id="technicianLabel" class="font-semibold max-w-[120px] truncate">Identificar-se</span>
           </button>
 
-          <button
-            type="button"
-            id="btnHistoricoGeral"
-            title="Abrir histórico completo de alterações da equipe"
-            class="inline-flex items-center gap-1.5 text-xs text-[#f5b700] hover:text-white bg-[#134074]/90 hover:bg-[#1d5fa7] border border-[#f5b700]/55 rounded-full px-3 py-1.5 transition cursor-pointer"
-          >
+          <button type="button" id="btnHistoricoGeral" title="Abrir histórico completo de alterações da equipe"
+            class="inline-flex items-center gap-1.5 text-xs text-[#f5b700] hover:text-white bg-[#134074]/90 hover:bg-[#1d5fa7] border border-[#f5b700]/55 rounded-full px-3 py-1.5 transition cursor-pointer">
             <span>🕒 Histórico</span>
-            <span id="headerHistoryBadge" class="px-1.5 py-0.2 rounded-full bg-[#f5b700] text-[#0b2545] text-[10px] font-extrabold">0</span>
+            <span id="headerHistoryBadge"
+              class="px-1.5 py-0.2 rounded-full bg-[#f5b700] text-[#0b2545] text-[10px] font-extrabold">0</span>
           </button>
 
-          <button
-            type="button"
-            id="btnCloudConfig"
-            title="Configurar conexão Firebase"
-            class="hidden sm:inline-flex items-center gap-1.5 text-xs text-slate-200 hover:text-[#f5b700] bg-[#134074]/90 hover:bg-[#1d5fa7] border border-[#2b6cb0] rounded-full px-2.5 py-1.5 transition cursor-pointer"
-          >
+          <button type="button" id="btnCloudConfig" title="Configurar conexão Firebase"
+            class="hidden sm:inline-flex items-center gap-1.5 text-xs text-slate-200 hover:text-[#f5b700] bg-[#134074]/90 hover:bg-[#1d5fa7] border border-[#2b6cb0] rounded-full px-2.5 py-1.5 transition cursor-pointer">
             <span>☁</span>
           </button>
 
-          <div class="flex items-center gap-2 text-xs text-slate-100 bg-[#0f2e54]/90 backdrop-blur-md border border-[#f5b700]/60 rounded-full px-3.5 py-1.5 shadow-md">
-            <span id="syncDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_#f59e0b] inline-block"></span>
+          <div
+            class="flex items-center gap-2 text-xs text-slate-100 bg-[#0f2e54]/90 backdrop-blur-md border border-[#f5b700]/60 rounded-full px-3.5 py-1.5 shadow-md">
+            <span id="syncDot"
+              class="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_#f59e0b] inline-block"></span>
             <span id="syncStatusText" class="font-semibold tracking-wide">Conectando...</span>
           </div>
         </div>
@@ -242,72 +1188,46 @@
 
       <!-- Linha 2: Controles de Setor, Subsetor, Impressora e Relatório Técnico -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-center">
-        <div class="lg:col-span-3 header-glass-pill flex items-center gap-2 border border-[#1d5fa7]/70 rounded-lg px-3 py-1.5">
+        <div
+          class="lg:col-span-3 header-glass-pill flex items-center gap-2 border border-[#1d5fa7]/70 rounded-lg px-3 py-1.5">
           <label for="selectSetor" class="text-xs font-bold text-[#f5b700] whitespace-nowrap">Setor:</label>
-          <select
-            id="selectSetor"
-            aria-label="Selecionar Setor"
-            class="flex-1 min-w-0 bg-[#134074]/90 text-white text-xs sm:text-sm border border-[#2b6cb0] rounded-md px-2.5 py-1 focus:outline-none focus:border-[#f5b700]"
-          ></select>
-          <button
-            type="button"
-            id="btnAddSetor"
-            title="Adicionar novo setor"
-            class="px-2.5 py-1 text-xs font-semibold rounded-md bg-[#0f766e] hover:bg-[#15803d] text-white border border-[#2dd4bf]/40 transition whitespace-nowrap shrink-0 cursor-pointer"
-          >
+          <select id="selectSetor" aria-label="Selecionar Setor"
+            class="flex-1 min-w-0 bg-[#134074]/90 text-white text-xs sm:text-sm border border-[#2b6cb0] rounded-md px-2.5 py-1 focus:outline-none focus:border-[#f5b700]"></select>
+          <button type="button" id="btnAddSetor" title="Adicionar novo setor"
+            class="px-2.5 py-1 text-xs font-semibold rounded-md bg-[#0f766e] hover:bg-[#15803d] text-white border border-[#2dd4bf]/40 transition whitespace-nowrap shrink-0 cursor-pointer">
             + Setor
           </button>
         </div>
 
-        <div class="lg:col-span-4 header-glass-pill flex items-center gap-2 border border-[#1d5fa7]/70 rounded-lg px-3 py-1.5">
+        <div
+          class="lg:col-span-4 header-glass-pill flex items-center gap-2 border border-[#1d5fa7]/70 rounded-lg px-3 py-1.5">
           <label for="selectSubsetor" class="text-xs font-bold text-[#f5b700] whitespace-nowrap">Subsetor:</label>
-          <select
-            id="selectSubsetor"
-            aria-label="Selecionar Subsetor"
-            class="flex-1 min-w-0 bg-[#134074]/90 text-white text-xs sm:text-sm border border-[#2b6cb0] rounded-md px-2.5 py-1 focus:outline-none focus:border-[#f5b700]"
-          ></select>
-          <button
-            type="button"
-            id="btnAddSubsetor"
-            title="Adicionar novo subsetor neste setor"
-            class="px-2.5 py-1 text-xs font-semibold rounded-md bg-[#0f766e] hover:bg-[#15803d] text-white border border-[#2dd4bf]/40 transition whitespace-nowrap shrink-0 cursor-pointer"
-          >
+          <select id="selectSubsetor" aria-label="Selecionar Subsetor"
+            class="flex-1 min-w-0 bg-[#134074]/90 text-white text-xs sm:text-sm border border-[#2b6cb0] rounded-md px-2.5 py-1 focus:outline-none focus:border-[#f5b700]"></select>
+          <button type="button" id="btnAddSubsetor" title="Adicionar novo subsetor neste setor"
+            class="px-2.5 py-1 text-xs font-semibold rounded-md bg-[#0f766e] hover:bg-[#15803d] text-white border border-[#2dd4bf]/40 transition whitespace-nowrap shrink-0 cursor-pointer">
             + Subsetor
           </button>
         </div>
 
-        <div class="lg:col-span-5 header-glass-pill flex flex-wrap sm:flex-nowrap items-center gap-2 border border-[#1d5fa7]/70 rounded-lg px-3 py-1.5">
+        <div
+          class="lg:col-span-5 header-glass-pill flex flex-wrap sm:flex-nowrap items-center gap-2 border border-[#1d5fa7]/70 rounded-lg px-3 py-1.5">
           <div class="flex items-center gap-2 w-full sm:w-auto flex-1 min-w-0">
             <label for="selectImpressora" class="text-xs font-bold text-[#f5b700] whitespace-nowrap">Impressora:</label>
-            <select
-              id="selectImpressora"
-              aria-label="Selecionar Impressora"
-              class="flex-1 min-w-0 bg-[#134074]/90 text-white text-xs sm:text-sm border border-[#2b6cb0] rounded-md px-2.5 py-1 focus:outline-none focus:border-[#f5b700]"
-            ></select>
+            <select id="selectImpressora" aria-label="Selecionar Impressora"
+              class="flex-1 min-w-0 bg-[#134074]/90 text-white text-xs sm:text-sm border border-[#2b6cb0] rounded-md px-2.5 py-1 focus:outline-none focus:border-[#f5b700]"></select>
           </div>
           <div class="flex items-center gap-1.5 w-full sm:w-auto justify-end sm:justify-start">
-            <button
-              type="button"
-              id="btnAddImpressora"
-              title="Adicionar nova impressora neste subsetor"
-              class="flex-1 sm:flex-initial px-2.5 py-1 text-xs font-bold rounded-md bg-[#f5b700] hover:bg-[#eab308] text-[#0b2545] border border-[#fde047]/60 shadow-sm transition whitespace-nowrap shrink-0 cursor-pointer"
-            >
+            <button type="button" id="btnAddImpressora" title="Adicionar nova impressora neste subsetor"
+              class="flex-1 sm:flex-initial px-2.5 py-1 text-xs font-bold rounded-md bg-[#f5b700] hover:bg-[#eab308] text-[#0b2545] border border-[#fde047]/60 shadow-sm transition whitespace-nowrap shrink-0 cursor-pointer">
               + Impressora
             </button>
-            <button
-              type="button"
-              id="btnDeleteImpressora"
-              title="Excluir impressora selecionada"
-              class="px-2.5 py-1 text-xs font-semibold rounded-md bg-[#8b1e24] hover:bg-[#b91c1c] text-white border border-rose-400/40 transition whitespace-nowrap shrink-0 cursor-pointer"
-            >
+            <button type="button" id="btnDeleteImpressora" title="Excluir impressora selecionada"
+              class="px-2.5 py-1 text-xs font-semibold rounded-md bg-[#8b1e24] hover:bg-[#b91c1c] text-white border border-rose-400/40 transition whitespace-nowrap shrink-0 cursor-pointer">
               Excluir
             </button>
-            <button
-              type="button"
-              id="btnRelatorioTecnico"
-              title="Gerar lista de manutenção para a prestadora"
-              class="px-2.5 py-1 text-xs font-semibold rounded-md bg-[#134074] hover:bg-[#1d5fa7] text-[#f5b700] border border-[#f5b700]/65 transition whitespace-nowrap shrink-0 cursor-pointer"
-            >
+            <button type="button" id="btnRelatorioTecnico" title="Gerar lista de manutenção para a prestadora"
+              class="px-2.5 py-1 text-xs font-semibold rounded-md bg-[#134074] hover:bg-[#1d5fa7] text-[#f5b700] border border-[#f5b700]/65 transition whitespace-nowrap shrink-0 cursor-pointer">
               Relatório Técnico
             </button>
           </div>
@@ -318,73 +1238,112 @@
 
   <!-- Faixa de feedback discreto -->
   <div id="feedbackBanner" class="relative z-10 hidden max-w-md w-full mx-auto mt-3 px-4">
-    <div id="feedbackBox" class="rounded border px-3.5 py-2 text-xs sm:text-sm flex items-center justify-between gap-3 shadow-sm">
+    <div id="feedbackBox"
+      class="rounded border px-3.5 py-2 text-xs sm:text-sm flex items-center justify-between gap-3 shadow-sm">
       <span id="feedbackMessage"></span>
-      <button type="button" id="btnCloseFeedback" aria-label="Fechar aviso" class="text-current opacity-70 hover:opacity-100 font-bold px-1 cursor-pointer">✕</button>
+      <button type="button" id="btnCloseFeedback" aria-label="Fechar aviso"
+        class="text-current opacity-70 hover:opacity-100 font-bold px-1 cursor-pointer">✕</button>
     </div>
   </div>
 
   <!-- Área central com a janela "Detalhes da impressora" -->
   <main class="relative z-10 flex-1 flex items-center justify-center p-3 sm:p-6">
-    <section
-      id="printerModalCard"
-      aria-labelledby="modalTitle"
-      class="glass-window w-full max-w-[520px] border border-[#0b2545]/45 rounded-[6px] overflow-visible"
-    >
-      <div class="bg-gradient-to-r from-[#0b2545]/95 via-[#134074]/95 to-[#1d5fa7]/95 text-white px-4 py-2.5 rounded-t-[5px] border-b-2 border-[#f5b700] flex items-center justify-between select-none">
+    <section id="printerModalCard" aria-labelledby="modalTitle"
+      class="glass-window w-full max-w-[1280px] border border-[#0b2545]/45 rounded-[6px] overflow-visible">
+      <div
+        class="bg-gradient-to-r from-[#0b2545]/95 via-[#134074]/95 to-[#1d5fa7]/95 text-white px-4 py-2.5 rounded-t-[5px] border-b-2 border-[#f5b700] flex items-center justify-between select-none">
         <div class="flex items-center gap-2">
           <h1 id="modalTitle" class="text-[15px] sm:text-base font-semibold tracking-tight">
             Detalhes da impressora
           </h1>
-          <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#f5b700] text-[#0b2545]">
+          <span
+            class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#f5b700] text-[#0b2545]">
             TO
           </span>
         </div>
-        <button
-          type="button"
-          id="btnCloseModal"
-          title="Restaurar valores salvos"
+        <button type="button" id="btnCloseModal" title="Restaurar valores salvos"
           aria-label="Fechar ou restaurar dados da impressora"
-          class="text-white/85 hover:text-[#f5b700] hover:bg-white/10 rounded px-1.5 py-0.5 text-base leading-none transition cursor-pointer"
-        >
+          class="text-white/85 hover:text-[#f5b700] hover:bg-white/10 rounded px-1.5 py-0.5 text-base leading-none transition cursor-pointer">
           ×
         </button>
       </div>
 
+      <div id="printerDetailLayout" class="printer-detail-layout">
+        <aside id="printerPreviewPanel" class="printer-preview-panel" aria-label="Visualização da impressora">
+          <div class="printer-preview-heading">
+            <span class="printer-preview-kicker">EQUIPAMENTO</span>
+            <span class="printer-preview-brand">BROTHER</span>
+          </div>
+
+          <div id="printerPreviewStage" class="printer-preview-stage">
+            <div id="printerPreviewPlaceholder" class="printer-preview-placeholder">
+              <div class="printer-preview-orbit orbit-one"></div>
+              <div class="printer-preview-orbit orbit-two"></div>
+
+              <div class="printer-preview-placeholder-icon">
+                <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                  <path d="M23 28V12H57V28" />
+                  <rect x="12" y="28" width="56" height="31" rx="6" />
+                  <path d="M23 49H57V68H23V49Z" />
+                  <path d="M29 57H51M29 63H46" />
+                  <circle cx="57" cy="37" r="2" class="printer-icon-light" />
+                </svg>
+              </div>
+
+              <span id="printerPreviewStatus" class="printer-preview-status">
+                AGUARDANDO MODELO
+              </span>
+
+              <p id="printerPreviewMessage" class="printer-preview-message">
+                Digite o modelo da impressora para iniciar a identificação
+              </p>
+
+              <div class="printer-preview-decoration">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <img
+              id="printerPreviewImage"
+              src="assets/impressoras/transparentes/hl-l6412dw.png"
+              alt=""
+              class="printer-preview-image"
+              style="display: none;"
+            />
+          </div>
+
+          <div class="printer-preview-caption">
+            <span class="printer-preview-indicator"></span>
+            <span>Visualização do equipamento</span>
+          </div>
+        </aside>
       <form id="printerForm" class="p-3.5 sm:p-4 bg-[#f4f7fb]/85 rounded-b-[5px]">
         <!-- Abas: Dados gerais e Histórico da impressora -->
         <div class="flex items-end gap-1">
-          <button
-            type="button"
-            id="tabBtnDados"
-            class="tab-active px-3.5 py-1.5 text-xs sm:text-[13px] rounded-t-[3px] select-none cursor-pointer transition"
-          >
+          <button type="button" id="tabBtnDados"
+            class="tab-active px-3.5 py-1.5 text-xs sm:text-[13px] rounded-t-[3px] select-none cursor-pointer transition">
             Dados gerais
           </button>
-          <button
-            type="button"
-            id="tabBtnHistorico"
-            class="tab-inactive px-3.5 py-1.5 text-xs sm:text-[13px] rounded-t-[3px] select-none cursor-pointer transition inline-flex items-center gap-1.5"
-          >
+          <button type="button" id="tabBtnHistorico"
+            class="tab-inactive px-3.5 py-1.5 text-xs sm:text-[13px] rounded-t-[3px] select-none cursor-pointer transition inline-flex items-center gap-1.5">
             <span>Histórico</span>
-            <span id="tabHistoricoCount" class="px-1.5 py-0.2 rounded-full bg-[#134074] text-white text-[10px] font-bold">0</span>
+            <span id="tabHistoricoCount"
+              class="px-1.5 py-0.2 rounded-full bg-[#134074] text-white text-[10px] font-bold">0</span>
           </button>
           <div class="flex-1 border-b border-[#9fb3c8]"></div>
         </div>
 
         <!-- Painel 1: Dados gerais -->
-        <div id="tabPanelDados" class="bg-white/95 border border-[#9fb3c8] p-3.5 sm:p-4 space-y-2.5 text-xs sm:text-[13px] shadow-inner">
+        <div id="tabPanelDados"
+          class="bg-white/95 border border-[#9fb3c8] p-3.5 sm:p-4 space-y-2.5 text-xs sm:text-[13px] shadow-inner">
           <!-- 1. Fabricante -->
           <div class="grid grid-cols-12 items-center gap-2.5">
             <label for="fabricante" class="col-span-5 text-right text-[#134074] font-medium pr-1">
               Fabricante:
             </label>
             <div class="col-span-7">
-              <select
-                id="fabricante"
-                name="fabricante"
-                class="w-full bg-white border border-[#cbd5e1] rounded-[3px] px-2.5 py-1.5 text-[#0b2545] focus:outline-none focus:border-[#1d5fa7]"
-              >
+              <select id="fabricante" name="fabricante"
+                class="w-full bg-white border border-[#cbd5e1] rounded-[3px] px-2.5 py-1.5 text-[#0b2545] focus:outline-none focus:border-[#1d5fa7]">
                 <option value="Brother">Brother</option>
               </select>
             </div>
@@ -396,12 +1355,8 @@
               Modelo:
             </label>
             <div class="col-span-7">
-              <input
-                type="text"
-                id="modelo"
-                name="modelo"
-                class="w-full bg-white border border-[#cbd5e1] rounded-[3px] px-2.5 py-1.5 text-[#0b2545] focus:outline-none focus:border-[#1d5fa7]"
-              />
+              <input type="text" id="modelo" name="modelo"
+                class="w-full bg-white border border-[#cbd5e1] rounded-[3px] px-2.5 py-1.5 text-[#0b2545] focus:outline-none focus:border-[#1d5fa7]" />
             </div>
           </div>
 
@@ -411,72 +1366,50 @@
               Número de série:
             </label>
             <div class="col-span-7">
-              <input
-                type="text"
-                id="numeroSerie"
-                name="numeroSerie"
-                placeholder="Ex.: AB87979998"
-                class="w-full bg-white border border-[#cbd5e1] rounded-[3px] px-2.5 py-1.5 text-[#0b2545] uppercase focus:outline-none focus:border-[#1d5fa7]"
-              />
+              <input type="text" id="numeroSerie" name="numeroSerie" placeholder="Ex.: AB87979998"
+                class="w-full bg-white border border-[#cbd5e1] rounded-[3px] px-2.5 py-1.5 text-[#0b2545] uppercase focus:outline-none focus:border-[#1d5fa7]" />
             </div>
           </div>
 
           <!-- Alerta dinâmico de Número de Série duplicado -->
-          <div id="duplicateSerialAlert" class="hidden rounded-[3px] border border-amber-400 bg-amber-50 px-2.5 py-1.5 text-[11px] text-amber-950 flex items-center justify-between gap-2">
+          <div id="duplicateSerialAlert"
+            class="hidden rounded-[3px] border border-amber-400 bg-amber-50 px-2.5 py-1.5 text-[11px] text-amber-950 flex items-center justify-between gap-2">
             <span id="duplicateSerialText" class="font-medium leading-snug"></span>
-            <button
-              type="button"
-              id="btnJumpDuplicateSerial"
-              class="px-2 py-0.5 rounded bg-amber-600 hover:bg-amber-700 text-white font-bold text-[10px] shrink-0 cursor-pointer"
-            >
+            <button type="button" id="btnJumpDuplicateSerial"
+              class="px-2 py-0.5 rounded bg-amber-600 hover:bg-amber-700 text-white font-bold text-[10px] shrink-0 cursor-pointer">
               Ver ficha
             </button>
           </div>
 
           <!-- 4. Endereço IP destacado com contorno vermelho + ações rápidas -->
-          <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-2 border-2 border-[#b91c1c] bg-[#fef2f2] rounded-[3px] px-2.5 py-2 my-1">
-            <label for="enderecoIp" class="sm:col-span-4 text-left sm:text-right text-[#8b1e24] font-bold pr-1 whitespace-nowrap">
+          <div
+            class="grid grid-cols-1 sm:grid-cols-12 items-center gap-2 border-2 border-[#b91c1c] bg-[#fef2f2] rounded-[3px] px-2.5 py-2 my-1">
+            <label for="enderecoIp"
+              class="sm:col-span-4 text-left sm:text-right text-[#8b1e24] font-bold pr-1 whitespace-nowrap">
               Endereço IP:
             </label>
             <div class="sm:col-span-8 flex items-center gap-1.5 min-w-0">
-              <input
-                type="text"
-                id="enderecoIp"
-                name="enderecoIp"
-                inputmode="decimal"
-                maxlength="15"
-                placeholder="10.86.3.15"
-                class="flex-1 min-w-0 bg-white border border-[#fca5a5] rounded-[3px] px-2 py-1.5 text-[#0b2545] font-semibold font-mono text-xs sm:text-[13px] tracking-tight focus:outline-none focus:border-[#b91c1c]"
-              />
-              <button
-                type="button"
-                id="btnCopyIp"
-                title="Copiar endereço IP"
-                aria-label="Copiar endereço IP"
-                class="px-2 py-1.5 rounded-[3px] bg-white hover:bg-[#fee2e2] text-[#8b1e24] border border-[#fca5a5] text-[11px] font-bold shrink-0 cursor-pointer"
-              >
+              <input type="text" id="enderecoIp" name="enderecoIp" inputmode="decimal" maxlength="15"
+                placeholder="Digite o endereço IP (ex.: 10.0.0.1)"
+                class="flex-1 min-w-0 bg-white border border-[#fca5a5] rounded-[3px] px-2 py-1.5 text-[#0b2545] font-semibold font-mono text-xs sm:text-[13px] tracking-tight focus:outline-none focus:border-[#b91c1c]" />
+              <button type="button" id="btnCopyIp" title="Copiar endereço IP" aria-label="Copiar endereço IP"
+                class="px-2 py-1.5 rounded-[3px] bg-white hover:bg-[#fee2e2] text-[#8b1e24] border border-[#fca5a5] text-[11px] font-bold shrink-0 cursor-pointer">
                 Copiar
               </button>
-              <button
-                type="button"
-                id="btnOpenWebIp"
-                title="Abrir painel web da impressora (http://IP)"
+              <button type="button" id="btnOpenWebIp" title="Abrir painel web da impressora (http://IP)"
                 aria-label="Abrir painel web da impressora"
-                class="px-2 py-1.5 rounded-[3px] bg-[#8b1e24] hover:bg-[#b91c1c] text-white text-[11px] font-bold shrink-0 cursor-pointer"
-              >
+                class="px-2 py-1.5 rounded-[3px] bg-[#8b1e24] hover:bg-[#b91c1c] text-white text-[11px] font-bold shrink-0 cursor-pointer">
                 Web ↗
               </button>
             </div>
           </div>
 
           <!-- Alerta dinâmico de Endereço IP duplicado -->
-          <div id="duplicateIpAlert" class="hidden rounded-[3px] border border-amber-400 bg-amber-50 px-2.5 py-1.5 text-[11px] text-amber-950 flex items-center justify-between gap-2">
+          <div id="duplicateIpAlert"
+            class="hidden rounded-[3px] border border-amber-400 bg-amber-50 px-2.5 py-1.5 text-[11px] text-amber-950 flex items-center justify-between gap-2">
             <span id="duplicateIpText" class="font-medium leading-snug"></span>
-            <button
-              type="button"
-              id="btnJumpDuplicateIp"
-              class="px-2 py-0.5 rounded bg-amber-600 hover:bg-amber-700 text-white font-bold text-[10px] shrink-0 cursor-pointer"
-            >
+            <button type="button" id="btnJumpDuplicateIp"
+              class="px-2 py-0.5 rounded bg-amber-600 hover:bg-amber-700 text-white font-bold text-[10px] shrink-0 cursor-pointer">
               Ver ficha
             </button>
           </div>
@@ -487,14 +1420,8 @@
               Endereço MAC:
             </label>
             <div class="col-span-7">
-              <input
-                type="text"
-                id="enderecoMac"
-                name="enderecoMac"
-                maxlength="17"
-                placeholder="AF-7A-83-41-EF-D6"
-                class="w-full bg-white border border-[#cbd5e1] rounded-[3px] px-2.5 py-1.5 text-[#0b2545] font-mono uppercase focus:outline-none focus:border-[#1d5fa7]"
-              />
+              <input type="text" id="enderecoMac" name="enderecoMac" maxlength="17" placeholder="AF-7A-83-41-EF-D6"
+                class="w-full bg-white border border-[#cbd5e1] rounded-[3px] px-2.5 py-1.5 text-[#0b2545] font-mono uppercase focus:outline-none focus:border-[#1d5fa7]" />
             </div>
           </div>
 
@@ -515,31 +1442,24 @@
             </label>
             <div class="col-span-7 flex items-center gap-2">
               <span class="relative flex h-3 w-3 shrink-0" aria-hidden="true">
-                <span id="situacaoLedPing" class="status-led-ring absolute inline-flex h-full w-full rounded-full bg-rose-400"></span>
+                <span id="situacaoLedPing"
+                  class="status-led-ring absolute inline-flex h-full w-full rounded-full bg-rose-400"></span>
                 <span id="situacaoLedCore" class="relative inline-flex rounded-full h-3 w-3 bg-[#8b1e24]"></span>
               </span>
-              <select
-                id="situacao"
-                name="situacao"
-                class="flex-1 min-w-0 bg-rose-50 border border-rose-400 rounded-[3px] px-2.5 py-1.5 text-[#8b1e24] font-semibold focus:outline-none"
-              >
+              <select id="situacao" name="situacao"
+                class="flex-1 min-w-0 bg-rose-50 border border-rose-400 rounded-[3px] px-2.5 py-1.5 text-[#8b1e24] font-semibold focus:outline-none">
                 <option value="NÃO REVISADA" class="text-[#8b1e24] bg-white font-semibold">NÃO REVISADA</option>
                 <option value="REVISADA" class="text-[#15803d] bg-white font-semibold">REVISADA</option>
                 <option value="AGUARDANDO PEÇAS" class="text-[#b45309] bg-white font-semibold">AGUARDANDO PEÇAS</option>
               </select>
 
               <div class="help-wrap relative inline-flex items-center">
-                <button
-                  type="button"
-                  aria-label="Ajuda sobre a situação da impressora"
-                  class="w-5 h-5 rounded-full bg-[#1d5fa7] hover:bg-[#134074] text-white text-[11px] font-bold flex items-center justify-center shadow-sm cursor-pointer"
-                >
+                <button type="button" aria-label="Ajuda sobre a situação da impressora"
+                  class="w-5 h-5 rounded-full bg-[#1d5fa7] hover:bg-[#134074] text-white text-[11px] font-bold flex items-center justify-center shadow-sm cursor-pointer">
                   ?
                 </button>
-                <div
-                  role="tooltip"
-                  class="help-tooltip pointer-events-none absolute right-0 bottom-7 w-64 bg-[#0b2545] text-white text-[11px] leading-snug rounded p-2.5 shadow-lg z-30 border border-[#f5b700]"
-                >
+                <div role="tooltip"
+                  class="help-tooltip pointer-events-none absolute right-0 bottom-7 w-64 bg-[#0b2545] text-white text-[11px] leading-snug rounded p-2.5 shadow-lg z-30 border border-[#f5b700]">
                   <p class="font-bold text-[#f5b700] mb-1">Status de Revisão (Detran-TO):</p>
                   <p>• <strong class="text-rose-300">NÃO REVISADA:</strong> pendente de conferência ou preventiva.</p>
                   <p>• <strong class="text-emerald-300">REVISADA:</strong> conferida, limpa e operacional.</p>
@@ -555,30 +1475,28 @@
               Departamento:
             </label>
             <div class="col-span-7">
-              <input
-                type="text"
-                id="departamento"
-                name="departamento"
-                readonly
-                class="w-full bg-[#edf2f7] border border-[#cbd5e1] rounded-[3px] px-2.5 py-1.5 text-[#0b2545] font-semibold cursor-default focus:outline-none"
-              />
+              <input type="text" id="departamento" name="departamento" readonly
+                class="w-full bg-[#edf2f7] border border-[#cbd5e1] rounded-[3px] px-2.5 py-1.5 text-[#0b2545] font-semibold cursor-default focus:outline-none" />
             </div>
           </div>
 
           <!-- Resumo da última edição registrada nesta impressora -->
           <div class="pt-1 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
             <span id="lastUpdateSummaryText" class="truncate">Nenhuma alteração registrada ainda para esta ficha.</span>
-            <button type="button" id="btnVerLinhaTempo" class="text-[#1d5fa7] hover:underline font-semibold shrink-0 ml-2 cursor-pointer">
+            <button type="button" id="btnVerLinhaTempo"
+              class="text-[#1d5fa7] hover:underline font-semibold shrink-0 ml-2 cursor-pointer">
               Ver log
             </button>
           </div>
         </div>
 
         <!-- Painel 2: Histórico desta impressora -->
-        <div id="tabPanelHistorico" class="hidden bg-white/95 border border-[#9fb3c8] p-3.5 sm:p-4 text-xs shadow-inner">
+        <div id="tabPanelHistorico"
+          class="hidden bg-white/95 border border-[#9fb3c8] p-3.5 sm:p-4 text-xs shadow-inner">
           <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-slate-200">
             <span class="font-bold text-[#0b2545]">Linha do tempo deste equipamento</span>
-            <button type="button" id="btnOpenFullHistoryFromTab" class="text-[11px] font-semibold text-[#1d5fa7] hover:underline cursor-pointer">
+            <button type="button" id="btnOpenFullHistoryFromTab"
+              class="text-[11px] font-semibold text-[#1d5fa7] hover:underline cursor-pointer">
               Ver histórico geral →
             </button>
           </div>
@@ -587,25 +1505,20 @@
 
         <!-- Rodapé com botões Salvar e Cancelar -->
         <div id="formActionButtons" class="mt-3.5 flex items-center justify-center gap-3">
-          <button
-            type="submit"
-            id="btnSalvar"
-            class="btn-bevel inline-flex items-center gap-1.5 px-4 py-1.5 rounded-[3px] text-xs sm:text-[13px] font-semibold text-[#0b2545] cursor-pointer"
-          >
+          <button type="submit" id="btnSalvar"
+            class="btn-bevel inline-flex items-center gap-1.5 px-4 py-1.5 rounded-[3px] text-xs sm:text-[13px] font-semibold text-[#0b2545] cursor-pointer">
             <span class="text-[#15803d] font-bold">✓</span>
             <span>Salvar</span>
           </button>
 
-          <button
-            type="button"
-            id="btnCancelar"
-            class="btn-bevel inline-flex items-center gap-1.5 px-4 py-1.5 rounded-[3px] text-xs sm:text-[13px] font-semibold text-[#0b2545] cursor-pointer"
-          >
+          <button type="button" id="btnCancelar"
+            class="btn-bevel inline-flex items-center gap-1.5 px-4 py-1.5 rounded-[3px] text-xs sm:text-[13px] font-semibold text-[#0b2545] cursor-pointer">
             <span class="text-[#8b1e24] font-bold">✕</span>
             <span>Cancelar</span>
           </button>
         </div>
       </form>
+          </div>
     </section>
   </main>
 
@@ -614,26 +1527,24 @@
     <div class="w-full max-w-sm bg-white border border-[#0b2545] rounded shadow-2xl overflow-hidden">
       <div class="bg-[#0b2545] text-white px-4 py-2 border-b-2 border-[#f5b700] flex items-center justify-between">
         <h2 id="quickCreateTitle" class="text-sm font-semibold">Novo registro</h2>
-        <button type="button" id="btnCloseQuickModal" aria-label="Fechar janela" class="text-white/80 hover:text-[#f5b700] text-base leading-none cursor-pointer">×</button>
+        <button type="button" id="btnCloseQuickModal" aria-label="Fechar janela"
+          class="text-white/80 hover:text-[#f5b700] text-base leading-none cursor-pointer">×</button>
       </div>
       <form id="quickCreateForm" class="p-4 space-y-3 text-sm">
         <div>
           <label id="quickCreateLabel" for="quickCreateInput" class="block text-xs font-semibold text-[#0b2545] mb-1">
             Nome:
           </label>
-          <input
-            type="text"
-            id="quickCreateInput"
-            required
-            placeholder="Digite o nome..."
-            class="w-full border border-slate-300 rounded px-3 py-1.5 text-slate-800 uppercase focus:outline-none focus:border-[#1d5fa7]"
-          />
+          <input type="text" id="quickCreateInput" required placeholder="Digite o nome..."
+            class="w-full border border-slate-300 rounded px-3 py-1.5 text-slate-800 uppercase focus:outline-none focus:border-[#1d5fa7]" />
         </div>
         <div class="flex justify-end gap-2 pt-1">
-          <button type="button" id="btnCancelQuickModal" class="btn-bevel px-3 py-1 rounded text-xs font-medium text-[#0b2545] cursor-pointer">
+          <button type="button" id="btnCancelQuickModal"
+            class="btn-bevel px-3 py-1 rounded text-xs font-medium text-[#0b2545] cursor-pointer">
             Cancelar
           </button>
-          <button type="submit" class="px-3.5 py-1 rounded text-xs font-semibold bg-[#134074] hover:bg-[#1d5fa7] text-white border-b-2 border-[#f5b700] cursor-pointer">
+          <button type="submit"
+            class="px-3.5 py-1 rounded text-xs font-semibold bg-[#134074] hover:bg-[#1d5fa7] text-white border-b-2 border-[#f5b700] cursor-pointer">
             Adicionar
           </button>
         </div>
@@ -646,30 +1557,28 @@
     <div class="w-full max-w-sm bg-white border border-[#0b2545] rounded-md shadow-2xl overflow-hidden">
       <div class="bg-[#0b2545] text-white px-4 py-2.5 border-b-2 border-[#f5b700] flex items-center justify-between">
         <h2 class="text-sm font-semibold">Identificação do Técnico — TI Detran-TO</h2>
-        <button type="button" id="btnCloseTechModal" aria-label="Fechar janela" class="text-white/85 hover:text-[#f5b700] text-lg leading-none cursor-pointer">×</button>
+        <button type="button" id="btnCloseTechModal" aria-label="Fechar janela"
+          class="text-white/85 hover:text-[#f5b700] text-lg leading-none cursor-pointer">×</button>
       </div>
       <form id="technicianForm" class="p-4 space-y-3 text-xs text-slate-700">
         <p class="leading-relaxed">
-          Informe seu nome ou matrícula para registrar automaticamente quem realizou cada revisão, cadastro ou alteração de IP no histórico compartilhado:
+          Informe seu nome ou matrícula para registrar automaticamente quem realizou cada revisão, cadastro ou alteração
+          de IP no histórico compartilhado:
         </p>
         <div>
           <label for="technicianNameInput" class="block font-semibold text-[#0b2545] mb-1">
             Nome do Técnico:
           </label>
-          <input
-            type="text"
-            id="technicianNameInput"
-            required
-            maxlength="40"
-            placeholder="Ex.: João Pedro (TI)"
-            class="w-full border border-slate-300 rounded px-3 py-2 text-sm text-slate-800 focus:outline-none focus:border-[#1d5fa7]"
-          />
+          <input type="text" id="technicianNameInput" required maxlength="40" placeholder="Ex.: João Pedro (TI)"
+            class="w-full border border-slate-300 rounded px-3 py-2 text-sm text-slate-800 focus:outline-none focus:border-[#1d5fa7]" />
         </div>
         <div class="flex justify-end gap-2 pt-1">
-          <button type="button" id="btnCancelTechModal" class="btn-bevel px-3 py-1.5 rounded text-xs font-medium text-[#0b2545] cursor-pointer">
+          <button type="button" id="btnCancelTechModal"
+            class="btn-bevel px-3 py-1.5 rounded text-xs font-medium text-[#0b2545] cursor-pointer">
             Cancelar
           </button>
-          <button type="submit" class="px-4 py-1.5 rounded text-xs font-semibold bg-[#134074] hover:bg-[#1d5fa7] text-white border-b-2 border-[#f5b700] cursor-pointer">
+          <button type="submit"
+            class="px-4 py-1.5 rounded text-xs font-semibold bg-[#134074] hover:bg-[#1d5fa7] text-white border-b-2 border-[#f5b700] cursor-pointer">
             Salvar Identificação
           </button>
         </div>
@@ -678,38 +1587,44 @@
   </div>
 
   <!-- Modal de Histórico Geral de Alterações -->
-  <div id="historicoGeralModal" class="hidden fixed inset-0 bg-[#07192f]/75 flex items-center justify-center p-3 sm:p-5 z-50">
-    <div class="w-full max-w-3xl max-h-[88vh] flex flex-col bg-white border border-[#0b2545] rounded-md shadow-2xl overflow-hidden">
-      <div class="bg-gradient-to-r from-[#0b2545] via-[#134074] to-[#1d5fa7] text-white px-4 py-2.5 border-b-2 border-[#f5b700] flex items-center justify-between">
+  <div id="historicoGeralModal"
+    class="hidden fixed inset-0 bg-[#07192f]/75 flex items-center justify-center p-3 sm:p-5 z-50">
+    <div
+      class="w-full max-w-3xl max-h-[88vh] flex flex-col bg-white border border-[#0b2545] rounded-md shadow-2xl overflow-hidden">
+      <div
+        class="bg-gradient-to-r from-[#0b2545] via-[#134074] to-[#1d5fa7] text-white px-4 py-2.5 border-b-2 border-[#f5b700] flex items-center justify-between">
         <div>
           <h2 class="text-sm sm:text-base font-semibold">Histórico Geral de Alterações — ImpriNet Detran-TO</h2>
-          <p id="historicoGeralSubtitle" class="text-[11px] text-[#f5b700]">Auditoria sincronizada em tempo real com a equipe</p>
+          <p id="historicoGeralSubtitle" class="text-[11px] text-[#f5b700]">Auditoria sincronizada em tempo real com a
+            equipe</p>
         </div>
-        <button type="button" id="btnCloseHistoricoGeral" aria-label="Fechar histórico" class="text-white/85 hover:text-[#f5b700] text-lg leading-none px-1.5 cursor-pointer">×</button>
+        <button type="button" id="btnCloseHistoricoGeral" aria-label="Fechar histórico"
+          class="text-white/85 hover:text-[#f5b700] text-lg leading-none px-1.5 cursor-pointer">×</button>
       </div>
 
       <div class="bg-[#f4f7fb] border-b border-[#cbd5e1] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-1.5 flex-wrap text-xs">
           <span class="font-semibold text-[#0b2545]">Filtrar evento:</span>
-          <button type="button" data-hfilter="TODOS" class="hist-filter-btn px-2.5 py-1 rounded font-semibold bg-[#0b2545] text-[#f5b700] cursor-pointer">
+          <button type="button" data-hfilter="TODOS"
+            class="hist-filter-btn px-2.5 py-1 rounded font-semibold bg-[#0b2545] text-[#f5b700] cursor-pointer">
             Todos
           </button>
-          <button type="button" data-hfilter="SITUACAO" class="hist-filter-btn px-2.5 py-1 rounded font-semibold bg-white text-[#0b2545] border border-[#cbd5e1] cursor-pointer">
+          <button type="button" data-hfilter="SITUACAO"
+            class="hist-filter-btn px-2.5 py-1 rounded font-semibold bg-white text-[#0b2545] border border-[#cbd5e1] cursor-pointer">
             Mudança de Situação
           </button>
-          <button type="button" data-hfilter="EDICAO" class="hist-filter-btn px-2.5 py-1 rounded font-semibold bg-white text-[#0b2545] border border-[#cbd5e1] cursor-pointer">
+          <button type="button" data-hfilter="EDICAO"
+            class="hist-filter-btn px-2.5 py-1 rounded font-semibold bg-white text-[#0b2545] border border-[#cbd5e1] cursor-pointer">
             Edições de Dados
           </button>
-          <button type="button" data-hfilter="CADASTRO" class="hist-filter-btn px-2.5 py-1 rounded font-semibold bg-white text-[#0b2545] border border-[#cbd5e1] cursor-pointer">
+          <button type="button" data-hfilter="CADASTRO"
+            class="hist-filter-btn px-2.5 py-1 rounded font-semibold bg-white text-[#0b2545] border border-[#cbd5e1] cursor-pointer">
             Novos / Exclusões
           </button>
         </div>
 
-        <button
-          type="button"
-          id="btnCopyHistorico"
-          class="px-3 py-1 rounded text-xs font-semibold bg-[#0f766e] hover:bg-[#15803d] text-white cursor-pointer"
-        >
+        <button type="button" id="btnCopyHistorico"
+          class="px-3 py-1 rounded text-xs font-semibold bg-[#0f766e] hover:bg-[#15803d] text-white cursor-pointer">
           Copiar Log
         </button>
       </div>
@@ -719,46 +1634,48 @@
   </div>
 
   <!-- Modal de Relatório Técnico para Prestadora de Peças -->
-  <div id="relatorioModal" class="hidden fixed inset-0 bg-[#07192f]/70 flex items-center justify-center p-3 sm:p-5 z-50">
-    <div class="w-full max-w-3xl max-h-[88vh] flex flex-col bg-white border border-[#0b2545] rounded-md shadow-2xl overflow-hidden">
-      <div class="bg-gradient-to-r from-[#0b2545] via-[#134074] to-[#1d5fa7] text-white px-4 py-2.5 border-b-2 border-[#f5b700] flex items-center justify-between">
+  <div id="relatorioModal"
+    class="hidden fixed inset-0 bg-[#07192f]/70 flex items-center justify-center p-3 sm:p-5 z-50">
+    <div
+      class="w-full max-w-3xl max-h-[88vh] flex flex-col bg-white border border-[#0b2545] rounded-md shadow-2xl overflow-hidden">
+      <div
+        class="bg-gradient-to-r from-[#0b2545] via-[#134074] to-[#1d5fa7] text-white px-4 py-2.5 border-b-2 border-[#f5b700] flex items-center justify-between">
         <div>
           <h2 class="text-sm sm:text-base font-semibold">Relatório Técnico — Prestadora de Peças (Detran-TO)</h2>
           <p id="relatorioResumoCounts" class="text-[11px] text-[#f5b700]"></p>
         </div>
-        <button type="button" id="btnCloseRelatorio" aria-label="Fechar relatório" class="text-white/85 hover:text-[#f5b700] text-lg leading-none px-1.5 cursor-pointer">×</button>
+        <button type="button" id="btnCloseRelatorio" aria-label="Fechar relatório"
+          class="text-white/85 hover:text-[#f5b700] text-lg leading-none px-1.5 cursor-pointer">×</button>
       </div>
 
       <div class="bg-[#f4f7fb] border-b border-[#cbd5e1] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-1.5 flex-wrap text-xs">
           <span class="font-semibold text-[#0b2545]">Filtrar:</span>
-          <button type="button" data-filter="PENDENTES" class="rel-filter-btn px-2.5 py-1 rounded font-semibold bg-[#0b2545] text-[#f5b700] cursor-pointer">
+          <button type="button" data-filter="PENDENTES"
+            class="rel-filter-btn px-2.5 py-1 rounded font-semibold bg-[#0b2545] text-[#f5b700] cursor-pointer">
             Pendentes (Não Revisadas + Peças)
           </button>
-          <button type="button" data-filter="AGUARDANDO PEÇAS" class="rel-filter-btn px-2.5 py-1 rounded font-semibold bg-white text-[#0b2545] border border-[#cbd5e1] cursor-pointer">
+          <button type="button" data-filter="AGUARDANDO PEÇAS"
+            class="rel-filter-btn px-2.5 py-1 rounded font-semibold bg-white text-[#0b2545] border border-[#cbd5e1] cursor-pointer">
             Aguardando Peças
           </button>
-          <button type="button" data-filter="NÃO REVISADA" class="rel-filter-btn px-2.5 py-1 rounded font-semibold bg-white text-[#0b2545] border border-[#cbd5e1] cursor-pointer">
+          <button type="button" data-filter="NÃO REVISADA"
+            class="rel-filter-btn px-2.5 py-1 rounded font-semibold bg-white text-[#0b2545] border border-[#cbd5e1] cursor-pointer">
             Não Revisadas
           </button>
-          <button type="button" data-filter="TODAS" class="rel-filter-btn px-2.5 py-1 rounded font-semibold bg-white text-[#0b2545] border border-[#cbd5e1] cursor-pointer">
+          <button type="button" data-filter="TODAS"
+            class="rel-filter-btn px-2.5 py-1 rounded font-semibold bg-white text-[#0b2545] border border-[#cbd5e1] cursor-pointer">
             Todas
           </button>
         </div>
 
         <div class="flex items-center gap-2">
-          <button
-            type="button"
-            id="btnCopyRelatorioWhatsapp"
-            class="px-3 py-1 rounded text-xs font-semibold bg-[#0f766e] hover:bg-[#15803d] text-white cursor-pointer"
-          >
+          <button type="button" id="btnCopyRelatorioWhatsapp"
+            class="px-3 py-1 rounded text-xs font-semibold bg-[#0f766e] hover:bg-[#15803d] text-white cursor-pointer">
             Copiar p/ WhatsApp
           </button>
-          <button
-            type="button"
-            id="btnPrintRelatorio"
-            class="btn-bevel px-3 py-1 rounded text-xs font-semibold text-[#0b2545] cursor-pointer"
-          >
+          <button type="button" id="btnPrintRelatorio"
+            class="btn-bevel px-3 py-1 rounded text-xs font-semibold text-[#0b2545] cursor-pointer">
             Imprimir / PDF
           </button>
         </div>
@@ -773,32 +1690,34 @@
     <div class="w-full max-w-md bg-white border border-[#0b2545] rounded-md shadow-2xl overflow-hidden">
       <div class="bg-[#0b2545] text-white px-4 py-2.5 border-b-2 border-[#f5b700] flex items-center justify-between">
         <h2 class="text-sm font-semibold">Conexão Firebase — Sincronização em Equipe</h2>
-        <button type="button" id="btnCloseCloudModal" aria-label="Fechar janela" class="text-white/85 hover:text-[#f5b700] text-lg leading-none cursor-pointer">×</button>
+        <button type="button" id="btnCloseCloudModal" aria-label="Fechar janela"
+          class="text-white/85 hover:text-[#f5b700] text-lg leading-none cursor-pointer">×</button>
       </div>
       <form id="cloudConfigForm" class="p-4 space-y-3 text-xs text-slate-700">
         <p class="leading-relaxed">
-          Conectado ao projeto <strong>imprinet-detran-to</strong>. Caso precise apontar para outro projeto Firebase, cole o JSON abaixo:
+          Conectado ao projeto <strong>imprinet-detran-to</strong>. Caso precise apontar para outro projeto Firebase,
+          cole o JSON abaixo:
         </p>
         <div>
           <label for="firebaseConfigJsonInput" class="block font-semibold text-[#0b2545] mb-1">
             Configuração Firebase (JSON):
           </label>
-          <textarea
-            id="firebaseConfigJsonInput"
-            rows="6"
+          <textarea id="firebaseConfigJsonInput" rows="6"
             placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'
-            class="w-full border border-slate-300 rounded p-2 font-mono text-[11px] text-slate-800 focus:outline-none focus:border-[#1d5fa7]"
-          ></textarea>
+            class="w-full border border-slate-300 rounded p-2 font-mono text-[11px] text-slate-800 focus:outline-none focus:border-[#1d5fa7]"></textarea>
         </div>
         <div class="flex items-center justify-between gap-2 pt-1">
-          <button type="button" id="btnDisconnectCloud" class="px-2.5 py-1 rounded text-xs font-semibold text-[#8b1e24] hover:bg-rose-50 border border-rose-200 cursor-pointer">
+          <button type="button" id="btnDisconnectCloud"
+            class="px-2.5 py-1 rounded text-xs font-semibold text-[#8b1e24] hover:bg-rose-50 border border-rose-200 cursor-pointer">
             Modo Local
           </button>
           <div class="flex items-center gap-2">
-            <button type="button" id="btnCancelCloudModal" class="btn-bevel px-3 py-1 rounded text-xs font-medium text-[#0b2545] cursor-pointer">
+            <button type="button" id="btnCancelCloudModal"
+              class="btn-bevel px-3 py-1 rounded text-xs font-medium text-[#0b2545] cursor-pointer">
               Cancelar
             </button>
-            <button type="submit" class="px-3.5 py-1 rounded text-xs font-semibold bg-[#134074] hover:bg-[#1d5fa7] text-white border-b-2 border-[#f5b700] cursor-pointer">
+            <button type="submit"
+              class="px-3.5 py-1 rounded text-xs font-semibold bg-[#134074] hover:bg-[#1d5fa7] text-white border-b-2 border-[#f5b700] cursor-pointer">
               Conectar Firebase
             </button>
           </div>
@@ -1109,10 +2028,10 @@
             nome: sub.nome,
             impressoras: Array.isArray(sub.impressoras)
               ? sub.impressoras.map((imp) => ({
-                  ...imp,
-                  proprietario: "DETRAN",
-                  situacao: normalizeSituacao(imp.situacao)
-                }))
+                ...imp,
+                proprietario: "DETRAN",
+                situacao: normalizeSituacao(imp.situacao)
+              }))
               : []
           }));
 
@@ -1529,6 +2448,7 @@
       // Controle das Abas da Ficha ("Dados gerais" vs "Histórico")
       function switchFormTab(tabName) {
         if (tabName === "historico") {
+          document.getElementById("printerDetailLayout").classList.add("is-history-mode");
           tabBtnDados.className = "tab-inactive px-3.5 py-1.5 text-xs sm:text-[13px] rounded-t-[3px] select-none cursor-pointer transition";
           tabBtnHistorico.className = "tab-active px-3.5 py-1.5 text-xs sm:text-[13px] rounded-t-[3px] select-none cursor-pointer transition inline-flex items-center gap-1.5";
           tabPanelDados.classList.add("hidden");
@@ -1536,6 +2456,7 @@
           formActionButtons.classList.add("hidden");
           renderPrinterHistoryTab();
         } else {
+          document.getElementById("printerDetailLayout").classList.remove("is-history-mode");
           tabBtnDados.className = "tab-active px-3.5 py-1.5 text-xs sm:text-[13px] rounded-t-[3px] select-none cursor-pointer transition";
           tabBtnHistorico.className = "tab-inactive px-3.5 py-1.5 text-xs sm:text-[13px] rounded-t-[3px] select-none cursor-pointer transition inline-flex items-center gap-1.5";
           tabPanelHistorico.classList.add("hidden");
@@ -1837,8 +2758,8 @@
               imp.situacao === "REVISADA"
                 ? " [OK]"
                 : imp.situacao === "AGUARDANDO PEÇAS"
-                ? " [PEÇAS]"
-                : "";
+                  ? " [PEÇAS]"
+                  : "";
             opt.textContent = `${modeloTag}${ipTag}${statusTag}`;
             if (activeImpressora && imp.id === activeImpressora.id) opt.selected = true;
             selectImpressora.appendChild(opt);
@@ -2309,15 +3230,15 @@
             entry.category === "SITUACAO"
               ? "bg-amber-100 text-[#b45309] border-amber-300"
               : entry.category === "CADASTRO"
-              ? "bg-emerald-100 text-[#15803d] border-emerald-300"
-              : "bg-sky-100 text-[#1d5fa7] border-sky-300";
+                ? "bg-emerald-100 text-[#15803d] border-emerald-300"
+                : "bg-sky-100 text-[#1d5fa7] border-sky-300";
 
           const badgeLabel =
             entry.category === "SITUACAO"
               ? "SITUAÇÃO"
               : entry.category === "CADASTRO"
-              ? "CADASTRO"
-              : "EDIÇÃO";
+                ? "CADASTRO"
+                : "EDIÇÃO";
 
           const changesHtml = (entry.changes || [])
             .map((c) => `<div class="font-mono text-[11px] text-slate-700">• ${c}</div>`)
@@ -2440,8 +3361,8 @@
             item.situacao === "REVISADA"
               ? "bg-emerald-100 text-[#15803d] border-emerald-300"
               : item.situacao === "AGUARDANDO PEÇAS"
-              ? "bg-amber-100 text-[#b45309] border-amber-300"
-              : "bg-rose-100 text-[#8b1e24] border-rose-300";
+                ? "bg-amber-100 text-[#b45309] border-amber-300"
+                : "bg-rose-100 text-[#8b1e24] border-rose-300";
 
           const card = document.createElement("div");
           card.className = "border border-[#cbd5e1] rounded p-3 bg-[#f8fafc] hover:border-[#1d5fa7] transition flex flex-col sm:flex-row sm:items-center justify-between gap-2";
@@ -2632,47 +3553,189 @@
         printerGroup.rotation.y = 0.45;
         networkGroup.add(printerGroup);
 
-        const bodyMat = new THREE.MeshStandardMaterial({
-          color: 0xe2e8f0,
-          metalness: 0.25,
-          roughness: 0.45
-        });
-        const darkTrimMat = new THREE.MeshStandardMaterial({
-          color: 0x0b2545,
-          metalness: 0.4,
-          roughness: 0.35
-        });
-        const goldAccentMat = new THREE.MeshStandardMaterial({
-          color: 0xf5b700,
-          emissive: 0x92400e,
-          emissiveIntensity: 0.35,
-          metalness: 0.5,
-          roughness: 0.3
-        });
-
-        const baseBox = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.35, 2.2), bodyMat);
-        printerGroup.add(baseBox);
-
-        const scannerTop = new THREE.Mesh(new THREE.BoxGeometry(2.65, 0.36, 2.25), darkTrimMat);
-        scannerTop.position.y = 0.92;
-        printerGroup.add(scannerTop);
-
-        const panelBar = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.22, 0.14), goldAccentMat);
-        panelBar.position.set(0, 0.62, 1.12);
-        printerGroup.add(panelBar);
-
         const statusLedMat = new THREE.MeshBasicMaterial({ color: 0xef4444 });
-        const statusLed = new THREE.Mesh(new THREE.SphereGeometry(0.08, 16, 16), statusLedMat);
-        statusLed.position.set(0.95, 0.62, 1.14);
+        const statusLed = new THREE.Mesh(
+          new THREE.SphereGeometry(0.08, 16, 16),
+          statusLedMat
+        );
+        statusLed.position.set(0.95, 0.62, 0.22);
         printerGroup.add(statusLed);
 
-        const paperSheet = new THREE.Mesh(
-          new THREE.BoxGeometry(1.35, 0.04, 1.1),
-          new THREE.MeshBasicMaterial({ color: 0xffffff })
+        const printerImagePaths = {
+          HLL6412DW: "assets/impressoras/transparentes/hl-l6412dw.png",
+          HL5350DN: "assets/impressoras/transparentes/hl-5350dn.png",
+          DCP8157DN: "assets/impressoras/transparentes/dcp-8157dn.png",
+          MFCL6912DW: "assets/impressoras/transparentes/mfc-l6912dw.png",
+          DCPL5662DN: "assets/impressoras/transparentes/dcp-l5662dn.png",
+          HLL5202DW: "assets/impressoras/transparentes/hl-l5202dw.png",
+          HL5472DW: "assets/impressoras/transparentes/hl-5472dw.png"
+        };
+
+        const printerTextureLoader = new THREE.TextureLoader();
+        const printerTextureCache = new Map();
+
+        const printerImageMaterial = new THREE.MeshBasicMaterial({
+          transparent: true,
+          alphaTest: 0.01,
+          side: THREE.DoubleSide,
+          depthWrite: false
+        });
+
+        const printerImage = new THREE.Mesh(
+          new THREE.PlaneGeometry(1, 1),
+          printerImageMaterial
         );
-        paperSheet.position.set(0, 0.15, 1.25);
-        paperSheet.rotation.x = 0.22;
-        printerGroup.add(paperSheet);
+
+        printerImage.position.set(0, 0.25, 0.12);
+        printerGroup.add(printerImage);
+
+        let requestedPrinterImagePath = null;
+        let printerImageRequestId = 0;
+
+        function applyPrinterTexture(texture) {
+          const imageWidth = texture.image.width || 1;
+          const imageHeight = texture.image.height || 1;
+          const aspectRatio = imageWidth / imageHeight;
+
+          const maxWidth = 3.5;
+          const maxHeight = 3.2;
+
+          let width = maxWidth;
+          let height = width / aspectRatio;
+
+          if (height > maxHeight) {
+            height = maxHeight;
+            width = height * aspectRatio;
+          }
+
+          printerImage.scale.set(width, height, 1);
+          printerImageMaterial.map = texture;
+          printerImageMaterial.needsUpdate = true;
+        }
+
+        const printerPreviewImage = document.getElementById("printerPreviewImage");
+        const printerPreviewStage = document.getElementById("printerPreviewStage");
+        const printerPreviewStatus = document.getElementById("printerPreviewStatus");
+        const printerPreviewMessage = document.getElementById("printerPreviewMessage");
+
+        let previewRequestId = 0;
+
+        function setPrinterImage(modelName) {
+          const normalizedModel = String(modelName || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toUpperCase()
+            .replace(/[^A-Z0-9]/g, "");
+
+          const matchedModel = Object.entries(printerImagePaths)
+            .find(([modelCode]) => normalizedModel.includes(modelCode));
+
+          // Atualização independente da fotografia grande
+          if (printerPreviewImage && printerPreviewStage) {
+            if (!matchedModel) {
+              previewRequestId++;
+              printerPreviewImage.style.display = "none";
+              printerPreviewStage.classList.remove("is-loading", "has-image");
+
+              if (printerPreviewStatus && printerPreviewMessage) {
+                if (normalizedModel.length > 0) {
+                  printerPreviewStatus.textContent = "MODELO NÃO RECONHECIDO";
+                  printerPreviewMessage.textContent = "Confira o código informado. Nenhuma imagem será exibida para este modelo.";
+                } else {
+                  printerPreviewStatus.textContent = "AGUARDANDO MODELO";
+                  printerPreviewMessage.textContent = "Digite o modelo da impressora para iniciar a identificação";
+                }
+              }
+
+              delete printerPreviewImage.dataset.model;
+            } else if (printerPreviewImage.dataset.model !== matchedModel[0]) {
+              const currentPreviewRequest = ++previewRequestId;
+
+              printerPreviewImage.dataset.model = matchedModel[0];
+              printerPreviewImage.style.display = "none";
+
+              printerPreviewStage.classList.remove("has-image");
+              printerPreviewStage.classList.add("is-loading");
+
+              if (printerPreviewStatus && printerPreviewMessage) {
+                printerPreviewStatus.textContent = "IDENTIFICANDO EQUIPAMENTO";
+                printerPreviewMessage.textContent = "Localizando e carregando a imagem do modelo " + matchedModel[0];
+              }
+
+              printerPreviewImage.alt = "Impressora Brother " + matchedModel[0];
+
+              printerPreviewImage.onload = () => {
+                if (currentPreviewRequest !== previewRequestId) return;
+
+                printerPreviewStage.classList.remove("is-loading");
+                printerPreviewStage.classList.add("has-image");
+                printerPreviewImage.style.display = "block";
+
+                if (printerPreviewStatus && printerPreviewMessage) {
+                  printerPreviewStatus.textContent = "EQUIPAMENTO IDENTIFICADO";
+                  printerPreviewMessage.textContent = "Brother " + matchedModel[0];
+                }
+              };
+
+              printerPreviewImage.onerror = () => {
+                if (currentPreviewRequest !== previewRequestId) return;
+
+                printerPreviewStage.classList.remove("is-loading", "has-image");
+
+                if (printerPreviewStatus && printerPreviewMessage) {
+                  printerPreviewStatus.textContent = "FALHA AO CARREGAR";
+                  printerPreviewMessage.textContent = "Não foi possível carregar a fotografia deste equipamento.";
+                }
+
+                printerPreviewImage.style.display = "none";
+              };
+
+              printerPreviewImage.src = matchedModel[1];
+
+              // Aproveita a imagem se ela já estiver no cache do navegador
+              if (printerPreviewImage.complete && printerPreviewImage.naturalWidth > 0) {
+                printerPreviewImage.onload();
+              }
+            }
+          }
+
+          // Mantém o comportamento original do cenário 3D
+          const imagePath = matchedModel
+            ? matchedModel[1]
+            : printerImagePaths.HLL6412DW;
+
+          if (imagePath === requestedPrinterImagePath) return;
+
+          requestedPrinterImagePath = imagePath;
+          const requestId = ++printerImageRequestId;
+
+          if (printerTextureCache.has(imagePath)) {
+            applyPrinterTexture(printerTextureCache.get(imagePath));
+            return;
+          }
+
+          printerTextureLoader.load(
+            imagePath,
+            (texture) => {
+              texture.encoding = THREE.sRGBEncoding;
+              texture.needsUpdate = true;
+
+              printerTextureCache.set(imagePath, texture);
+
+              if (requestId === printerImageRequestId) {
+                applyPrinterTexture(texture);
+              }
+            },
+            undefined,
+            (error) => {
+              console.warn("Não foi possível carregar a impressora:", imagePath, error);
+
+              if (requestId === printerImageRequestId) {
+                requestedPrinterImagePath = null;
+              }
+            }
+          );
+        }
 
         const printerRingMat = new THREE.MeshBasicMaterial({
           color: 0xef4444,
@@ -2771,6 +3834,7 @@
           const statusAccent = isRevisada ? "#4ade80" : isPecas ? "#facc15" : "#fca5a5";
 
           statusLedMat.color.setHex(statusHex);
+          setPrinterImage(data.modelo);
           printerRingMat.color.setHex(statusHex);
 
           const cardConfigs = [
@@ -2855,7 +3919,6 @@
           printerGroup.position.y = 0.6 + Math.sin(clock * 1.3) * 0.16;
           printerGroup.rotation.y = 0.45 + Math.sin(clock * 0.65) * 0.12;
           printerRing.rotation.z += 0.008;
-          paperSheet.position.z = 1.15 + ((Math.sin(clock * 2) + 1) * 0.12);
 
           nodeMeshes.forEach((m, i) => {
             m.rotation.y += 0.01 + i * 0.002;
@@ -3042,4 +4105,5 @@
     })();
   </script>
 </body>
+
 </html>

@@ -1,0 +1,615 @@
+/* =========================================================
+   ImpriNet — Redesign da consulta pública
+   Escopo exclusivo: #publicPrinterView
+   ========================================================= */
+
+#publicPrinterView {
+  --imprinet-navy: #0b2545;
+  --imprinet-blue: #134074;
+  --imprinet-accent: #1d5fa7;
+  --imprinet-yellow: #f5b700;
+  --imprinet-bg: #f3f6fa;
+  --imprinet-surface: #ffffff;
+  --imprinet-text: #172b45;
+  --imprinet-muted: #64748b;
+  --imprinet-border: #e2e8f0;
+  font-family: 'Inter', sans-serif !important;
+  color: var(--imprinet-text) !important;
+  background: var(--imprinet-bg) !important;
+  min-height: 100vh;
+}
+
+#publicPrinterView *,
+#publicPrinterView *::before,
+#publicPrinterView *::after {
+  box-sizing: border-box;
+}
+
+#publicPrinterView .brother-topbar {
+  width: min(1440px, calc(100% - 64px)) !important;
+  min-height: 112px !important;
+  margin: 0 auto !important;
+  padding: 22px 30px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 24px !important;
+  position: relative !important;
+  overflow: hidden !important;
+  background: var(--imprinet-navy) !important;
+  color: white !important;
+  border: 0 !important;
+  border-bottom: 4px solid var(--imprinet-yellow) !important;
+  border-radius: 0 0 18px 18px !important;
+  box-shadow: 0 12px 30px rgba(11,37,69,.15) !important;
+}
+
+#publicPrinterView #imprinetBrotherHeaderThreeCanvas {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none !important;
+  opacity: .2 !important;
+}
+
+#publicPrinterView .brother-brand {
+  position: relative !important;
+  z-index: 1 !important;
+  width: auto !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 18px !important;
+  text-align: left !important;
+}
+
+#publicPrinterView .brother-logo {
+  width: 190px !important;
+  max-width: 35vw !important;
+  max-height: 72px !important;
+  object-fit: contain !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+#publicPrinterView .brother-top-title {
+  color: #fff !important;
+  font-size: 21px !important;
+  font-weight: 800 !important;
+  letter-spacing: -.4px !important;
+}
+
+#publicPrinterView .brother-top-subtitle {
+  color: #c5d5e8 !important;
+  font-size: 12px !important;
+  margin-top: 5px !important;
+}
+
+#publicPrinterView .brother-login {
+  position: relative !important;
+  inset: auto !important;
+  z-index: 2 !important;
+  flex-shrink: 0 !important;
+  padding: 11px 17px !important;
+  background: var(--imprinet-yellow) !important;
+  color: var(--imprinet-navy) !important;
+  border: 1px solid var(--imprinet-yellow) !important;
+  border-radius: 9px !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  transition: transform .2s ease, box-shadow .2s ease !important;
+}
+
+#publicPrinterView .brother-login:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 7px 18px rgba(0,0,0,.2) !important;
+}
+
+#publicPrinterView .brother-layout {
+  width: min(1440px, calc(100% - 64px)) !important;
+  max-width: 1440px !important;
+  margin: 26px auto 40px !important;
+  padding: 0 !important;
+  display: grid !important;
+  grid-template-columns: 250px minmax(0, 1fr) !important;
+  gap: 22px !important;
+  align-items: start !important;
+  overflow: visible !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+#publicPrinterView .brother-sidebar {
+  position: sticky !important;
+  top: 20px !important;
+  width: 100% !important;
+  padding: 20px 14px !important;
+  background: var(--imprinet-navy) !important;
+  border: 1px solid rgba(255,255,255,.08) !important;
+  border-radius: 15px !important;
+  box-shadow: 0 8px 24px rgba(11,37,69,.12) !important;
+}
+
+#publicPrinterView .brother-menu-caption {
+  margin: 0 0 14px !important;
+  padding: 0 10px !important;
+  color: #9fb8d5 !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: 1.3px !important;
+  text-transform: uppercase !important;
+}
+
+#publicPrinterView .brother-nav {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+}
+
+#publicPrinterView .brother-nav button {
+  width: 100% !important;
+  min-height: 44px !important;
+  padding: 10px 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 11px !important;
+  color: #d8e5f3 !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 9px !important;
+  text-align: left !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  transition: background .18s ease, color .18s ease !important;
+}
+
+#publicPrinterView .brother-nav button:hover {
+  color: white !important;
+  background: rgba(255,255,255,.09) !important;
+}
+
+#publicPrinterView .brother-nav button.active {
+  color: var(--imprinet-navy) !important;
+  background: white !important;
+  border-color: white !important;
+  box-shadow: inset 3px 0 var(--imprinet-yellow) !important;
+}
+
+#publicPrinterView .brother-nav-icon {
+  width: 21px !important;
+  min-width: 21px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+#publicPrinterView .brother-nav-icon svg {
+  width: 19px !important;
+  height: 19px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.7 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+#publicPrinterView .brother-sidebar-footer {
+  margin-top: 20px !important;
+  padding: 15px 10px 3px !important;
+  border-top: 1px solid rgba(255,255,255,.15) !important;
+  color: #a9bfd8 !important;
+  font-size: 10px !important;
+  line-height: 1.6 !important;
+}
+
+#publicPrinterView .brother-sidebar-footer br {
+  display: none !important;
+}
+
+#publicPrinterView .brother-main {
+  min-width: 0 !important;
+  padding: 27px !important;
+  background: var(--imprinet-surface) !important;
+  border: 1px solid var(--imprinet-border) !important;
+  border-radius: 15px !important;
+  box-shadow: 0 5px 22px rgba(15,40,70,.045) !important;
+}
+
+#publicPrinterView .brother-page-heading {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 18px !important;
+  margin-bottom: 25px !important;
+  padding-bottom: 20px !important;
+  border-bottom: 1px solid var(--imprinet-border) !important;
+}
+
+#publicPrinterView .brother-page-title {
+  margin: 0 !important;
+  color: var(--imprinet-navy) !important;
+  font-size: clamp(23px, 2.2vw, 30px) !important;
+  font-weight: 800 !important;
+  letter-spacing: -.8px !important;
+  line-height: 1.2 !important;
+}
+
+#publicPrinterView .brother-page-description {
+  margin: 7px 0 0 !important;
+  color: var(--imprinet-muted) !important;
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+}
+
+#publicPrinterView .brother-status-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-shrink: 0 !important;
+  padding: 9px 13px !important;
+  color: #176b45 !important;
+  background: #edf8f1 !important;
+  border: 1px solid #d5eddd !important;
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+}
+
+#publicPrinterView .brother-status-dot {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  background: #20a464 !important;
+}
+
+#publicPrinterView .brother-panel {
+  margin-bottom: 20px !important;
+  overflow: hidden !important;
+  background: white !important;
+  border: 1px solid var(--imprinet-border) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 3px 12px rgba(15,40,70,.035) !important;
+}
+
+#publicPrinterView .brother-panel-header {
+  padding: 16px 19px !important;
+  color: var(--imprinet-navy) !important;
+  background: #f8fafc !important;
+  border-bottom: 1px solid var(--imprinet-border) !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+}
+
+#publicPrinterView .brother-panel-body {
+  padding: 20px !important;
+  color: var(--imprinet-text) !important;
+}
+
+#publicPrinterView .brother-device-status {
+  border-top: 3px solid var(--imprinet-accent) !important;
+}
+
+#publicPrinterView .brother-info-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 13px !important;
+}
+
+#publicPrinterView .brother-info-card {
+  min-width: 0 !important;
+  padding: 17px !important;
+  background: #f8fafc !important;
+  border: 1px solid var(--imprinet-border) !important;
+  border-radius: 11px !important;
+}
+
+#publicPrinterView .brother-info-label {
+  color: var(--imprinet-muted) !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: .7px !important;
+  text-transform: uppercase !important;
+}
+
+#publicPrinterView .brother-info-value,
+#publicPrinterView .brother-info-card-value {
+  margin-top: 7px !important;
+  color: var(--imprinet-navy) !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+}
+
+#publicPrinterView .brother-info-note,
+#publicPrinterView .brother-info-card-note {
+  margin-top: 7px !important;
+  color: var(--imprinet-muted) !important;
+  font-size: 11px !important;
+  line-height: 1.6 !important;
+}
+
+#publicPrinterView .brother-info-card-heading {
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  color: var(--imprinet-muted) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+
+#publicPrinterView .brother-info-card-icon {
+  width: 30px !important;
+  height: 30px !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  color: var(--imprinet-accent) !important;
+  background: #eaf2fb !important;
+  border-radius: 8px !important;
+}
+
+#publicPrinterView .brother-info-card-icon svg {
+  width: 17px !important;
+  height: 17px !important;
+}
+
+#publicPrinterView .brother-info-search {
+  margin-top: 17px !important;
+  padding: 17px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 15px !important;
+  background: #f0f5fb !important;
+  border: 1px solid #dce8f5 !important;
+  border-radius: 10px !important;
+}
+
+#publicPrinterView .brother-info-search-text {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+}
+
+#publicPrinterView .brother-info-search-text strong {
+  color: var(--imprinet-navy) !important;
+  font-size: 13px !important;
+}
+
+#publicPrinterView .brother-info-search-text span {
+  color: var(--imprinet-muted) !important;
+  font-size: 11px !important;
+}
+
+#publicPrinterView .brother-action {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 11px 15px !important;
+  color: white !important;
+  background: var(--imprinet-accent) !important;
+  border: 1px solid var(--imprinet-accent) !important;
+  border-radius: 8px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  transition: background .18s ease, transform .18s ease !important;
+}
+
+#publicPrinterView .brother-action:hover {
+  background: var(--imprinet-navy) !important;
+  transform: translateY(-1px) !important;
+}
+
+#publicPrinterView .brother-action.brother-secondary {
+  color: var(--imprinet-accent) !important;
+  background: white !important;
+}
+
+#publicPrinterView .brother-search-input {
+  width: 100% !important;
+  min-height: 48px !important;
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+  color: var(--imprinet-text) !important;
+  background: white !important;
+  border: 1px solid #cbd7e5 !important;
+  border-radius: 9px !important;
+  outline: none !important;
+  font: inherit !important;
+  font-size: 13px !important;
+}
+
+#publicPrinterView .brother-search-input:focus {
+  border-color: var(--imprinet-accent) !important;
+  box-shadow: 0 0 0 3px rgba(29,95,167,.12) !important;
+}
+
+#publicPrinterView #publicPrinterCount {
+  color: var(--imprinet-blue) !important;
+  font-size: 12px !important;
+}
+
+#publicPrinterView #publicPrinterResults,
+#publicPrinterView #publicMaintenanceResults {
+  gap: 14px !important;
+}
+
+#publicPrinterView #publicPrinterResults article,
+#publicPrinterView #publicMaintenanceResults article {
+  padding: 17px !important;
+  background: white !important;
+  border: 1px solid var(--imprinet-border) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 3px 12px rgba(15,40,70,.04) !important;
+  transition: transform .18s ease, box-shadow .18s ease !important;
+}
+
+#publicPrinterView #publicPrinterResults article:hover,
+#publicPrinterView #publicMaintenanceResults article:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 10px 24px rgba(15,40,70,.09) !important;
+}
+
+#publicPrinterView .brother-readonly {
+  padding: 15px 17px !important;
+  color: #52657c !important;
+  background: #f8fafc !important;
+  border: 1px solid var(--imprinet-border) !important;
+  border-radius: 9px !important;
+  font-size: 13px !important;
+  line-height: 1.7 !important;
+}
+
+#publicPrinterView .brother-footer {
+  width: min(1440px, calc(100% - 64px)) !important;
+  margin: 0 auto !important;
+  padding: 20px 0 30px !important;
+  color: var(--imprinet-muted) !important;
+  font-size: 11px !important;
+  text-align: center !important;
+  border-top: 1px solid var(--imprinet-border) !important;
+}
+
+#publicPrinterView [hidden] {
+  display: none !important;
+}
+
+@media (max-width: 1050px) {
+  #publicPrinterView .brother-layout {
+    grid-template-columns: 215px minmax(0, 1fr) !important;
+  }
+
+  #publicPrinterView .brother-main {
+    padding: 21px !important;
+  }
+
+  #publicPrinterView .brother-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 760px) {
+  #publicPrinterView .brother-topbar {
+    width: calc(100% - 24px) !important;
+    min-height: auto !important;
+    margin: 0 auto !important;
+    padding: 18px !important;
+    flex-wrap: wrap !important;
+    border-radius: 0 0 13px 13px !important;
+  }
+
+  #publicPrinterView .brother-logo {
+    width: 145px !important;
+    max-width: 55vw !important;
+  }
+
+  #publicPrinterView .brother-top-title {
+    font-size: 17px !important;
+  }
+
+  #publicPrinterView .brother-login {
+    padding: 9px 12px !important;
+    font-size: 11px !important;
+  }
+
+  #publicPrinterView .brother-layout {
+    width: calc(100% - 24px) !important;
+    margin: 16px auto 25px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+  }
+
+  #publicPrinterView .brother-sidebar {
+    position: static !important;
+    padding: 12px !important;
+  }
+
+  #publicPrinterView .brother-menu-caption {
+    margin-bottom: 9px !important;
+  }
+
+  #publicPrinterView .brother-nav {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+
+  #publicPrinterView .brother-nav button {
+    min-height: 42px !important;
+    padding: 8px !important;
+    gap: 7px !important;
+    font-size: 10px !important;
+  }
+
+  #publicPrinterView .brother-nav-icon {
+    width: 18px !important;
+    min-width: 18px !important;
+  }
+
+  #publicPrinterView .brother-nav-icon svg {
+    width: 17px !important;
+    height: 17px !important;
+  }
+
+  #publicPrinterView .brother-sidebar-footer {
+    margin-top: 10px !important;
+    padding-top: 10px !important;
+  }
+
+  #publicPrinterView .brother-main {
+    padding: 17px 13px !important;
+    border-radius: 12px !important;
+  }
+
+  #publicPrinterView .brother-page-heading {
+    align-items: flex-start !important;
+    flex-direction: column !important;
+    gap: 11px !important;
+    margin-bottom: 18px !important;
+  }
+
+  #publicPrinterView .brother-page-title {
+    font-size: 24px !important;
+  }
+
+  #publicPrinterView .brother-panel-body {
+    padding: 15px !important;
+  }
+
+  #publicPrinterView .brother-info-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  #publicPrinterView .brother-info-search {
+    align-items: stretch !important;
+    flex-direction: column !important;
+  }
+
+  #publicPrinterView .brother-action {
+    width: 100% !important;
+  }
+
+  #publicPrinterView .brother-footer {
+    width: calc(100% - 24px) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #publicPrinterView *,
+  #publicPrinterView *::before,
+  #publicPrinterView *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
