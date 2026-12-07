@@ -2392,6 +2392,31 @@
     }
   }
 </style>
+  <link rel="stylesheet" href="/imprinet-detail-redesign.css" />
+<style>
+  html.imprinet-restore-auth #publicPrinterView {
+    display: none !important;
+  }
+
+  html.imprinet-restore-login #imprinetLoginScreen {
+    display: flex !important;
+  }
+</style>
+<script>
+  try {
+    const savedView = sessionStorage.getItem("imprinet_current_view");
+
+    if (savedView === "login" || savedView === "admin") {
+      document.documentElement.classList.add("imprinet-restore-auth");
+
+      if (savedView === "login") {
+        document.documentElement.classList.add("imprinet-restore-login");
+      }
+    }
+  } catch (error) {
+    console.warn("Não foi possível recuperar a tela anterior:", error);
+  }
+</script>
 </head>
 
 <body class="min-h-screen flex flex-col text-slate-800 relative">
@@ -4991,7 +5016,7 @@
         <img src="assets/mascote/logo-imp.png" alt="ImpriNet"
           class="mx-auto mb-4 max-h-24 max-w-[250px] object-contain" />
         <h1 class="mt-2 text-2xl font-extrabold text-[#24364b]">
-          Acesso ao ImpriNet
+          Acesso a área restrita
         </h1>
 
         <p class="mt-2 text-sm text-slate-500">
@@ -5377,7 +5402,25 @@
       const adminPanelHeader = document.getElementById("adminPanelHeader");
       const adminPanelMain = document.getElementById("adminPanelMain");
       const btnOpenAdminLogin = document.getElementById("btnOpenAdminLogin");
-      let adminAccessRequested = false;
+      const IMPRINET_VIEW_STORAGE_KEY = "imprinet_current_view";
+
+      function getImpriNetSavedView() {
+        try {
+          return sessionStorage.getItem(IMPRINET_VIEW_STORAGE_KEY) || "publica";
+        } catch (error) {
+          return "publica";
+        }
+      }
+
+      function setImpriNetSavedView(view) {
+        try {
+          sessionStorage.setItem(IMPRINET_VIEW_STORAGE_KEY, view);
+        } catch (error) {
+          console.warn("Não foi possível salvar a tela atual:", error);
+        }
+      }
+
+      let adminAccessRequested = ["admin", "login"].includes(getImpriNetSavedView());
 
       window.cancelImpriNetLogin = function () {
         adminAccessRequested = false;
@@ -5391,13 +5434,19 @@
       const publicPrinterResults = document.getElementById("publicPrinterResults");
       const publicPrinterCount = document.getElementById("publicPrinterCount");
 
-      function showPublicPrinterView() {
+      function showPublicPrinterView(persist = true) {
+        if (persist) {
+          document.documentElement.classList.remove('imprinet-restore-auth', 'imprinet-restore-login');
+        }
+        if (persist) setImpriNetSavedView("publica");
         publicPrinterView?.classList.remove("hidden");
         adminPanelHeader?.classList.add("hidden");
         adminPanelMain?.classList.add("hidden");
       }
 
       function showAdminPanel() {
+        document.documentElement.classList.remove('imprinet-restore-auth', 'imprinet-restore-login');
+        setImpriNetSavedView("admin");
         publicPrinterView?.classList.add("hidden");
         adminPanelHeader?.classList.remove("hidden");
         adminPanelMain?.classList.remove("hidden");
@@ -5955,7 +6004,11 @@
         const config = resolveFirebaseConfig(customConfig);
 
         if (!config) {
-          showPublicPrinterView();
+          if (adminAccessRequested) {
+            showImpriNetLogin();
+          } else {
+            showPublicPrinterView();
+          }
           setSyncStatus("Configuração necessária", "bg-amber-400");
           return;
         }
@@ -6009,7 +6062,7 @@
             console.info("ImpriNet conectado aos emuladores Firebase locais.");
           }
 
-          showPublicPrinterView();
+          showPublicPrinterView(false);
           setSyncStatus("Consulta pública", "bg-emerald-400");
 
           unsubscribeAuthState = onAuthStateChanged(auth, async (user) => {
@@ -6023,7 +6076,12 @@
                 unsubscribeFirestore = null;
               }
 
-              showPublicPrinterView();
+              if (adminAccessRequested) {
+                showImpriNetLogin();
+              } else {
+                showPublicPrinterView();
+              }
+
               listenPublicInventory();
               setSyncStatus("Consulta pública", "bg-emerald-400");
               return;
@@ -6353,7 +6411,9 @@
         imprinetLoginThreeScene = null;
       }
 
-      function showImpriNetLogin(message = "") {
+      function showImpriNetLogin(message = '') {
+        document.documentElement.classList.remove('imprinet-restore-auth', 'imprinet-restore-login');
+        setImpriNetSavedView("login");
         imprinetLoginScreen.classList.remove("hidden");
         startImpriNetLoginScene();
         document.body.classList.add("overflow-hidden");
@@ -7494,8 +7554,18 @@
         // Ignora caso BroadcastChannel não esteja disponível
       }
 
+      // Recupera a última tela desta aba.
+      // O painel administrativo depende da validação do Firebase.
+      const savedImpriNetView = getImpriNetSavedView();
+      adminAccessRequested = ["admin", "login"].includes(savedImpriNetView);
+
+      if (savedImpriNetView === "login") {
+        showImpriNetLogin();
+      } else if (savedImpriNetView !== "admin") {
+        showPublicPrinterView(false);
+      }
+
       // Renderização inicial e conexão automática com Firebase
-      showPublicPrinterView();
       renderAll(false);
       initFirebaseSync();
 
@@ -8562,6 +8632,7 @@
     font-weight: 400 !important;
   }
 </style>
+<link rel="stylesheet" href="/imprinet-imp-theme.css" />
 </body>
 
 </html>

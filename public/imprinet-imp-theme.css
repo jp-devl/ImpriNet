@@ -1,0 +1,699 @@
+/* =========================================================
+   ImpriNet — Identidade visual IMP
+   Escopo exclusivo: consulta pública
+   Paleta: grafite, chumbo, prata e branco
+   ========================================================= */
+
+#publicPrinterView {
+  --imprinet-navy: #202329 !important;
+  --imprinet-blue: #41464d !important;
+  --imprinet-accent: #555c64 !important;
+  --imprinet-yellow: #bfc4ca !important;
+  --imprinet-bg: #f1f3f5 !important;
+  --imprinet-surface: #ffffff !important;
+  --imprinet-text: #292d32 !important;
+  --imprinet-muted: #737a83 !important;
+  --imprinet-border: #dce0e4 !important;
+  background: #f1f3f5 !important;
+  color: #292d32 !important;
+}
+
+/* Cabeçalho */
+#publicPrinterView .brother-topbar {
+  background: linear-gradient(135deg, #171a1e, #343a40) !important;
+  border-bottom: 3px solid #aeb4bb !important;
+  box-shadow: 0 12px 30px rgba(0,0,0,.13) !important;
+}
+
+/* Botão de acesso */
+#publicPrinterView .brother-login {
+  background: #e4e7ea !important;
+  color: #202329 !important;
+  border: 1px solid #c4c9ce !important;
+}
+
+/* Menu lateral */
+#publicPrinterView .brother-sidebar {
+  background: linear-gradient(160deg, #25292e, #171a1e) !important;
+  border-color: #454b52 !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.12) !important;
+}
+
+#publicPrinterView .brother-menu-caption {
+  color: #aeb4bb !important;
+}
+
+#publicPrinterView .brother-nav button {
+  color: #e0e3e6 !important;
+}
+
+#publicPrinterView .brother-nav button:hover {
+  color: #ffffff !important;
+  background: rgba(255,255,255,.10) !important;
+}
+
+#publicPrinterView .brother-nav button.active {
+  color: #202329 !important;
+  background: #e8eaed !important;
+  border-color: #c7ccd1 !important;
+  box-shadow: inset 3px 0 #858d96 !important;
+}
+
+#publicPrinterView .brother-sidebar-footer {
+  color: #b7bdc4 !important;
+  border-top-color: rgba(255,255,255,.15) !important;
+}
+
+/* Área principal */
+#publicPrinterView .brother-main {
+  background: #ffffff !important;
+  border-color: #dce0e4 !important;
+  box-shadow: 0 5px 22px rgba(0,0,0,.045) !important;
+}
+
+#publicPrinterView .brother-page-title {
+  color: #202329 !important;
+}
+
+#publicPrinterView .brother-page-heading {
+  border-bottom-color: #dce0e4 !important;
+}
+
+/* Painéis e cartões */
+#publicPrinterView .brother-panel {
+  background: #ffffff !important;
+  border-color: #dce0e4 !important;
+}
+
+#publicPrinterView .brother-panel-header {
+  color: #292d32 !important;
+  background: #f1f3f5 !important;
+  border-bottom-color: #dce0e4 !important;
+}
+
+#publicPrinterView .brother-info-card {
+  background: #f6f7f8 !important;
+  border-color: #dce0e4 !important;
+}
+
+#publicPrinterView .brother-info-value,
+#publicPrinterView .brother-info-card-value {
+  color: #292d32 !important;
+}
+
+#publicPrinterView .brother-info-card-icon {
+  color: #41464d !important;
+  background: #e6e9ec !important;
+}
+
+/* Área de pesquisa */
+#publicPrinterView .brother-info-search {
+  background: #f2f4f6 !important;
+  border-color: #d8dde2 !important;
+}
+
+#publicPrinterView .brother-info-search-text strong {
+  color: #292d32 !important;
+}
+
+/* Botões de ação */
+#publicPrinterView .brother-action {
+  color: #ffffff !important;
+  background: #343a40 !important;
+  border-color: #343a40 !important;
+}
+
+#publicPrinterView .brother-action:hover {
+  background: #171a1e !important;
+  border-color: #171a1e !important;
+}
+
+#publicPrinterView .brother-action.brother-secondary {
+  color: #343a40 !important;
+  background: #ffffff !important;
+  border-color: #c5cbd1 !important;
+}
+
+/* Campos */
+#publicPrinterView .brother-search-input {
+  color: #292d32 !important;
+  border-color: #cbd0d6 !important;
+}
+
+#publicPrinterView .brother-search-input:focus {
+  border-color: #626a73 !important;
+  box-shadow: 0 0 0 3px rgba(85,92,100,.13) !important;
+}
+
+#publicPrinterView #publicPrinterCount {
+  color: #41464d !important;
+}
+
+/* Resultados */
+#publicPrinterView #publicPrinterResults article,
+#publicPrinterView #publicMaintenanceResults article {
+  border-color: #dce0e4 !important;
+  box-shadow: 0 3px 12px rgba(0,0,0,.04) !important;
+}
+
+#publicPrinterView .brother-readonly {
+  color: #525961 !important;
+  background: #f4f5f6 !important;
+  border-color: #dce0e4 !important;
+}
+
+/* Rodapé */
+#publicPrinterView .brother-footer {
+  color: #737a83 !important;
+  border-top-color: #dce0e4 !important;
+}
+/* =========================================================
+   AJUSTE DA LOGO IMP — TRANSPARÊNCIA E PROPORÇÃO
+   Sobrescreve regras antigas do HTML
+   ========================================================= */
+
+#publicPrinterView .brother-logo {
+  display: block !important;
+  width: 250px !important;
+  height: 80px !important;
+  max-width: 40vw !important;
+  max-height: 80px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+@media (max-width: 700px) {
+  #publicPrinterView .brother-logo {
+    width: 190px !important;
+    height: 65px !important;
+    max-width: 65vw !important;
+    max-height: 65px !important;
+  }
+}
+
+/* =========================================================
+   AJUSTE VISUAL IMP — CABEÇALHO CLARO E BOTÃO GRAFITE
+   ========================================================= */
+
+#publicPrinterView .brother-topbar {
+  background: linear-gradient(135deg, #e5e8eb, #cbd0d5) !important;
+  border: 1px solid #c3c9cf !important;
+  border-bottom: 3px solid #9da4ac !important;
+  box-shadow: 0 8px 24px rgba(32,35,41,.10) !important;
+}
+
+#publicPrinterView .brother-brand {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+#publicPrinterView .brother-logo {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+#publicPrinterView .brother-topbar canvas {
+  pointer-events: none !important;
+}
+
+#publicPrinterView .brother-login {
+  position: relative !important;
+  z-index: 3 !important;
+  color: #ffffff !important;
+  background: #343a40 !important;
+  border: 1px solid #202329 !important;
+  box-shadow: 0 3px 8px rgba(0,0,0,.12) !important;
+}
+
+#publicPrinterView .brother-login:hover {
+  color: #ffffff !important;
+  background: #171a1e !important;
+  border-color: #171a1e !important;
+}
+
+
+/* =========================================================
+   EVOLUÇÃO DO LAYOUT IMP — LARGURA E BOTÃO ADMINISTRATIVO
+   ========================================================= */
+
+/* Cabeçalho e painel com melhor aproveitamento horizontal */
+#publicPrinterView .brother-topbar,
+#publicPrinterView .brother-layout {
+  width: min(1440px, calc(100% - 64px)) !important;
+  max-width: 1440px !important;
+  box-sizing: border-box !important;
+}
+
+/* Botão administrativo — seletor específico para vencer
+   as regras antigas definidas no HTML */
+#publicPrinterView #btnOpenAdminLogin {
+  color: #ffffff !important;
+  background: #343a40 !important;
+  border: 1px solid #202329 !important;
+  box-shadow: 0 4px 12px rgba(32,35,41,.16) !important;
+}
+
+#publicPrinterView #btnOpenAdminLogin:hover {
+  color: #ffffff !important;
+  background: #171a1e !important;
+  border-color: #171a1e !important;
+}
+
+/* Adaptação para tablets e celulares */
+@media (max-width: 760px) {
+  #publicPrinterView .brother-topbar,
+  #publicPrinterView .brother-layout {
+    width: calc(100% - 24px) !important;
+    max-width: none !important;
+  }
+}
+
+
+/* =========================================================
+   AJUSTE IMP — LOGO CENTRALIZADA NO CABEÇALHO
+   ========================================================= */
+
+@media (min-width: 761px) {
+
+  #publicPrinterView .brother-topbar {
+    position: relative !important;
+  }
+
+  #publicPrinterView .brother-brand {
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: max-content !important;
+    max-width: calc(100% - 260px) !important;
+    margin: 0 !important;
+  }
+
+  #publicPrinterView .brother-logo {
+    margin: 0 auto !important;
+  }
+
+  #publicPrinterView #btnOpenAdminLogin {
+    position: absolute !important;
+    right: 28px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    margin: 0 !important;
+  }
+
+  #publicPrinterView #btnOpenAdminLogin:hover {
+    transform: translateY(calc(-50% - 1px)) !important;
+  }
+}
+
+
+/* =========================================================
+   CORREÇÃO IMP — ALTURA DO CABEÇALHO E LOGO
+   ========================================================= */
+
+@media (min-width: 761px) {
+
+  #publicPrinterView .brother-topbar {
+    position: relative !important;
+    height: 112px !important;
+    min-height: 112px !important;
+    max-height: 112px !important;
+    box-sizing: border-box !important;
+    padding: 12px 28px !important;
+    overflow: hidden !important;
+  }
+
+  #publicPrinterView .brother-brand {
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    width: 280px !important;
+    max-width: calc(100% - 300px) !important;
+    height: 90px !important;
+    transform: translate(-50%, -50%) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+  }
+
+  #publicPrinterView .brother-logo {
+    display: block !important;
+    width: 250px !important;
+    height: 80px !important;
+    max-width: 100% !important;
+    max-height: 80px !important;
+    object-fit: contain !important;
+    object-position: center !important;
+  }
+
+  #publicPrinterView #btnOpenAdminLogin {
+    right: 28px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+  }
+
+  #publicPrinterView #btnOpenAdminLogin:hover {
+    transform: translateY(calc(-50% - 1px)) !important;
+  }
+}
+
+
+/* =========================================================
+   AJUSTE IMP — AMPLIACAO DA AREA DE CONSULTA
+   ========================================================= */
+
+@media (min-width: 761px) {
+
+  /* Cabeçalho, conteúdo e rodapé alinhados */
+  #publicPrinterView .brother-topbar,
+  #publicPrinterView .brother-layout,
+  #publicPrinterView .brother-footer {
+    width: min(1600px, calc(100% - 48px)) !important;
+    max-width: 1600px !important;
+    box-sizing: border-box !important;
+  }
+
+}
+
+
+
+/* =========================================================
+   IMP — APROVEITAMENTO MAIOR DA LARGURA DA TELA
+   ========================================================= */
+
+@media (min-width: 761px) {
+  #publicPrinterView .brother-topbar,
+  #publicPrinterView .brother-layout,
+  #publicPrinterView .brother-footer {
+    width: calc(100% - 24px) !important;
+    max-width: 1800px !important;
+    box-sizing: border-box !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  #publicPrinterView .brother-layout {
+    grid-template-columns: 260px minmax(0, 1fr) !important;
+    column-gap: 24px !important;
+  }
+}
+
+@media (max-width: 760px) {
+  #publicPrinterView .brother-topbar,
+  #publicPrinterView .brother-layout,
+  #publicPrinterView .brother-footer {
+    width: calc(100% - 16px) !important;
+    max-width: none !important;
+  }
+}
+
+
+/* =========================================================
+   TEMA IMP - INFORMACOES DO EQUIPAMENTO
+   ========================================================= */
+
+/* Acabamento dos cabecalhos dos paineis */
+#publicPrinterView .brother-panel-header {
+  color: #292d32 !important;
+  background: linear-gradient(135deg, #eef0f2, #e2e5e8) !important;
+  border-bottom: 1px solid #d0d5da !important;
+  font-weight: 750 !important;
+}
+
+/* Dois cartoes alinhados na area de informacoes */
+#publicPrinterView .brother-panel .brother-info-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  align-items: stretch !important;
+}
+
+/* Cartoes */
+#publicPrinterView .brother-panel .brother-info-card {
+  min-width: 0 !important;
+  padding: 20px !important;
+  background: linear-gradient(145deg, #ffffff, #f3f5f7) !important;
+  border: 1px solid #d8dde2 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 3px 10px rgba(32, 35, 41, .045) !important;
+  transition: border-color .2s ease, box-shadow .2s ease !important;
+}
+
+#publicPrinterView .brother-panel .brother-info-card:hover {
+  border-color: #aeb5bd !important;
+  box-shadow: 0 6px 16px rgba(32, 35, 41, .08) !important;
+}
+
+/* Titulos e icones dos cartoes */
+#publicPrinterView .brother-info-card-heading {
+  color: #69717a !important;
+  font-weight: 600 !important;
+}
+
+#publicPrinterView .brother-info-card-icon {
+  color: #343a40 !important;
+  background: #e7eaed !important;
+  border: 1px solid #d9dde1 !important;
+}
+
+/* Informacoes principais */
+#publicPrinterView .brother-info-card-value {
+  color: #252a30 !important;
+  font-weight: 750 !important;
+}
+
+#publicPrinterView .brother-info-card-note {
+  color: #737b84 !important;
+}
+
+/* Area para localizar impressora */
+#publicPrinterView .brother-info-search {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  background: linear-gradient(110deg, #f0f2f4, #e7eaed) !important;
+  border: 1px solid #d5dae0 !important;
+  border-radius: 12px !important;
+}
+
+/* Logo sem cartao ou fundo proprio */
+#publicPrinterView .brother-logo {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  object-fit: contain !important;
+}
+
+/* Adaptacao para telas menores */
+@media (max-width: 760px) {
+  #publicPrinterView .brother-panel .brother-info-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  #publicPrinterView .brother-panel .brother-info-card {
+    padding: 16px !important;
+  }
+}
+
+
+/* =========================================================
+   TEMA IMP - ESPACAMENTO E PROPORCAO DA LOGO
+   ========================================================= */
+
+#publicPrinterView .brother-topbar {
+  min-height: 140px !important;
+  padding: 20px 30px !important;
+}
+
+#publicPrinterView .brother-logo {
+  display: block !important;
+  width: auto !important;
+  height: 84px !important;
+  max-width: min(360px, 48vw) !important;
+  object-fit: contain !important;
+  margin: 0 auto !important;
+}
+
+@media (max-width: 760px) {
+  #publicPrinterView .brother-topbar {
+    min-height: 112px !important;
+    padding: 16px 18px !important;
+  }
+
+  #publicPrinterView .brother-logo {
+    height: 66px !important;
+    max-width: min(280px, 65vw) !important;
+  }
+}
+
+
+
+/* =========================================================
+   TEMA IMP - TELA DE LOGIN ADMINISTRATIVO
+   ========================================================= */
+
+/* Fundo da tela */
+#imprinetLoginScreen {
+  background: radial-gradient(
+    circle at 20% 15%,
+    #ffffff 0%,
+    #f1f3f5 60%,
+    #e5e8eb 100%
+  ) !important;
+}
+
+/* Cartao principal */
+#imprinetLoginScreen > div.relative.z-10 {
+  width: 100% !important;
+  max-width: 440px !important;
+  overflow: hidden !important;
+  background: #ffffff !important;
+  border: 1px solid #d9dde2 !important;
+  border-radius: 20px !important;
+  box-shadow:
+    0 24px 60px rgba(32, 35, 41, .12),
+    0 4px 12px rgba(32, 35, 41, .05) !important;
+}
+
+/* Cabecalho */
+#imprinetLoginScreen > div.relative.z-10 > div:first-child {
+  padding: 34px 30px 28px !important;
+  background: linear-gradient(145deg, #ffffff, #f5f6f7) !important;
+  border-bottom: 1px solid #e1e4e8 !important;
+}
+
+/* Logo */
+#imprinetLoginScreen img[alt="ImpriNet"] {
+  display: block !important;
+  width: auto !important;
+  height: 76px !important;
+  max-width: 260px !important;
+  max-height: none !important;
+  margin: 0 auto 20px !important;
+  object-fit: contain !important;
+}
+
+/* Titulo e subtitulo */
+#imprinetLoginScreen h1 {
+  color: #252a30 !important;
+  font-size: 25px !important;
+  font-weight: 800 !important;
+  letter-spacing: -.5px !important;
+}
+
+#imprinetLoginScreen h1 + p {
+  color: #737b84 !important;
+}
+
+/* Botao voltar */
+#imprinetLoginScreen > div.relative.z-10 > div:first-child > button {
+  color: #555d66 !important;
+  background: #f1f3f5 !important;
+  border-color: #d8dde2 !important;
+  box-shadow: none !important;
+}
+
+#imprinetLoginScreen > div.relative.z-10 > div:first-child > button:hover {
+  color: #202329 !important;
+  background: #e5e8eb !important;
+  border-color: #aeb5bd !important;
+}
+
+/* Formulario */
+#imprinetLoginScreen form {
+  padding: 30px !important;
+  background: #ffffff !important;
+}
+
+/* Rotulos */
+#imprinetLoginScreen form label {
+  color: #41464d !important;
+  font-weight: 700 !important;
+}
+
+/* Campos */
+#imprinetLoginEmail,
+#imprinetLoginPassword {
+  min-height: 48px !important;
+  color: #292e34 !important;
+  background: #f7f8f9 !important;
+  border: 1px solid #d2d7dd !important;
+  border-radius: 10px !important;
+  box-shadow: inset 0 1px 2px rgba(32, 35, 41, .025) !important;
+}
+
+#imprinetLoginEmail::placeholder,
+#imprinetLoginPassword::placeholder {
+  color: #9aa1a9 !important;
+}
+
+#imprinetLoginEmail:focus,
+#imprinetLoginPassword:focus {
+  background: #ffffff !important;
+  border-color: #737e88 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(119, 126, 135, .16) !important;
+}
+
+/* Botao de acesso */
+#imprinetLoginSubmit {
+  min-height: 49px !important;
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #41464d, #202329) !important;
+  border: 1px solid #202329 !important;
+  border-bottom: 3px solid #111418 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 4px 10px rgba(32, 35, 41, .12) !important;
+  transition: background .2s ease, transform .2s ease, box-shadow .2s ease !important;
+}
+
+#imprinetLoginSubmit:hover:not(:disabled) {
+  background: linear-gradient(135deg, #555c64, #30353b) !important;
+  box-shadow: 0 6px 14px rgba(32, 35, 41, .18) !important;
+  transform: translateY(-1px);
+}
+
+#imprinetLoginSubmit:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Aviso inferior */
+#imprinetLoginScreen form > p:last-child {
+  color: #7b838c !important;
+}
+
+/* Ajustes para celular */
+@media (max-width: 520px) {
+  #imprinetLoginScreen {
+    padding: 16px !important;
+  }
+
+  #imprinetLoginScreen > div.relative.z-10 > div:first-child {
+    padding: 30px 20px 24px !important;
+  }
+
+  #imprinetLoginScreen img[alt="ImpriNet"] {
+    height: 66px !important;
+    max-width: 230px !important;
+  }
+
+  #imprinetLoginScreen h1 {
+    font-size: 22px !important;
+  }
+
+  #imprinetLoginScreen form {
+    padding: 24px 20px !important;
+  }
+}
