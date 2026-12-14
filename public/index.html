@@ -961,7 +961,7 @@
     }
 
     /* ==========================================
-   IMPRINET — ACABAMENTO DO CABEÃ‡ALHO
+   IMPRINET — ACABAMENTO DO CABEÇALHO
    ========================================== */
 
     /* Painéis dos seletores */
@@ -1180,7 +1180,7 @@
 
 
     /* ==========================================
-   IMPRINET — INDICADORES DE SITUAÃ‡ÃƒO
+   IMPRINET — INDICADORES DE SITUAÇÃO
    ========================================== */
 
     /* Base do seletor */
@@ -1252,7 +1252,7 @@
 
 
     /* ==========================================
-   IMPRINET — INDICADORES DE SITUAÃ‡ÃƒO
+   IMPRINET — INDICADORES DE SITUAÇÃO
    ========================================== */
 
     /* Base do seletor */
@@ -3643,7 +3643,7 @@
       <path d="m20 20-4-4"></path>
     </svg>
   </span>
-  <input id="publicPrinterSearch" type="search" class="brother-search-input" style="padding-left:46px;padding-right:48px" placeholder="Fabricante, modelo, setor, IP ou patrimônio...">
+  <input id="publicPrinterSearch" type="search" class="brother-search-input" style="padding-left:46px;padding-right:48px" placeholder="Fabricante, modelo, setor, subsetor ou situação...">
   <button id="clearPublicPrinterSearch" type="button" aria-label="Limpar pesquisa" title="Limpar pesquisa" hidden style="position:absolute;right:12px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:0;border-radius:50%;background:#edf3f8;color:#315777;font-size:22px;line-height:1;cursor:pointer">×</button>
 </div>
 
@@ -3661,7 +3661,7 @@
         </div>
       </section>
 
-      <!-- MANUTENÃ‡ÃƒO -->
+      <!-- MANUTENÇÃO -->
       <section data-imprinet-panel="maintenance" hidden>
   <div class="brother-panel">
     <div class="brother-panel-header">
@@ -3690,9 +3690,9 @@
 
         <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
           <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
-            Com IP cadastrado
+            Aguardando peças
           </p>
-          <p id="maintenanceWithIp" class="mt-2 text-2xl font-extrabold text-slate-800">
+          <p id="maintenanceWaitingParts" class="mt-2 text-2xl font-extrabold text-slate-800">
             0
           </p>
         </div>
@@ -3717,7 +3717,7 @@
   </div>
 </section>
 
-      <!-- RELATÃ“RIOS -->
+      <!-- RELATÓRIOS -->
       <section data-imprinet-panel="reports" hidden>
         <div class="brother-panel">
           <div class="brother-panel-header">Listas e relatórios</div>
@@ -3733,7 +3733,7 @@
         </div>
       </section>
 
-      <!-- CONTATO E LOCALIZAÃ‡ÃƒO -->
+      <!-- CONTATO E LOCALIZAÇÃO -->
       <section data-imprinet-panel="location" hidden>
         <div class="brother-panel">
           <div class="brother-panel-header">Contato e localização</div>
@@ -3784,7 +3784,7 @@
           <div class="brother-panel-header">Painel do equipamento</div>
           <div class="brother-panel-body">
             <div class="brother-readonly">
-              Selecione â€œLocalizar equipamentoâ€ para consultar os dados
+              Selecione “Localizar equipamento” para consultar os dados
               disponíveis de cada impressora, incluindo fabricante,
               modelo, setor, subsetor e situação.
             </div>
@@ -5068,6 +5068,18 @@
       const CHANNEL_NAME = "detalhes_impressora_detran_to_sync";
       const TECH_NAME_STORAGE_KEY = "imprinet_detran_to_technician_name";
       const MAX_HISTORY_ENTRIES = 150;
+
+      // Escape único para qualquer dado cadastrado exibido via innerHTML.
+      function escapeHtml(value) {
+        return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        }[char]));
+      }
+
       const appId = typeof __app_id !== "undefined" ? __app_id : "imprinet-detran-to";
 
       const GITHUB_DEFAULT_FIREBASE_CONFIG = {
@@ -5143,14 +5155,14 @@
               { id: "sub-b4-1", nome: "PROTOCOLO", impressoras: [] },
               { id: "sub-b4-2", nome: "TRANSPORTE", impressoras: [] },
               { id: "sub-b4-3", nome: "ALMOXARIFADO", impressoras: [] },
-              { id: "sub-b4-4", nome: "ADMINISTRAÃ‡ÃƒO", impressoras: [] },
+              { id: "sub-b4-4", nome: "ADMINISTRAÇÃO", impressoras: [] },
               { id: "sub-b4-5", nome: "FINANCEIRO", impressoras: [] },
               { id: "sub-b4-6", nome: "PLANEJAMENTO", impressoras: [] },
               { id: "sub-b4-7", nome: "DIRETOR FINANCEIRO", impressoras: [] },
               { id: "sub-b4-8", nome: "DIRETOR ADMINISTRATIVO", impressoras: [] },
-              { id: "sub-b4-9", nome: "CONTRATOS E LICITAÃ‡Ã•ES", impressoras: [] },
+              { id: "sub-b4-9", nome: "CONTRATOS E LICITAÇÕES", impressoras: [] },
               { id: "sub-b4-10", nome: "RESSARCIMENTO", impressoras: [] },
-              { id: "sub-b4-11", nome: "PATRIMÃ”NIO", impressoras: [] }
+              { id: "sub-b4-11", nome: "PATRIMÔNIO", impressoras: [] }
             ]
           },
           {
@@ -5158,46 +5170,46 @@
             nome: "BLOCO 3",
             subsetores: [
               { id: "sub-b3-1", nome: "ATENDIMENTO CNH", impressoras: [] },
-              { id: "sub-b3-2", nome: "INSTITUTO DE IDENTIFICAÃ‡ÃƒO", impressoras: [] },
-              { id: "sub-b3-3", nome: "CONFERÃŠNCIA CNH", impressoras: [] },
-              { id: "sub-b3-4", nome: "JUNTA MÃ‰DICA", impressoras: [] },
+              { id: "sub-b3-2", nome: "INSTITUTO DE IDENTIFICAÇÃO", impressoras: [] },
+              { id: "sub-b3-3", nome: "CONFERÊNCIA CNH", impressoras: [] },
+              { id: "sub-b3-4", nome: "JUNTA MÉDICA", impressoras: [] },
               { id: "sub-b3-5", nome: "ADMINISTRATIVO CNH", impressoras: [] },
-              { id: "sub-b3-6", nome: "GERÃŠNCIA CNH", impressoras: [] },
-              { id: "sub-b3-7", nome: "RECEPÃ‡ÃƒO CNH", impressoras: [] }
+              { id: "sub-b3-6", nome: "GERÊNCIA CNH", impressoras: [] },
+              { id: "sub-b3-7", nome: "RECEPÇÃO CNH", impressoras: [] }
             ]
           },
           {
             id: "setor-bloco-2",
             nome: "BLOCO 2",
             subsetores: [
-              { id: "sub-b2-1", nome: "RECEPÃ‡ÃƒO VEÍCULOS", impressoras: [] },
+              { id: "sub-b2-1", nome: "RECEPÇÃO VEÍCULOS", impressoras: [] },
               { id: "sub-b2-2", nome: "ATENDIMENTO VEÍCULOS", impressoras: [] },
               { id: "sub-b2-3", nome: "DESPACHANTES VEÍCULOS", impressoras: [] },
               { id: "sub-b2-4", nome: "APOIO JURÍDICO", impressoras: [] },
               { id: "sub-b2-5", nome: "DOPER", impressoras: [] },
               { id: "sub-b2-6", nome: "ASTEC", impressoras: [] },
               { id: "sub-b2-7", nome: "DIRETORIA DE POSTOS DE ATENDIMENTO DAS CIRETRANS", impressoras: [] },
-              { id: "sub-b2-8", nome: "GERÃŠNCIA DE VEÍCULOS", impressoras: [] },
-              { id: "sub-b2-9", nome: "DIRETORIA DE OPERAÃ‡Ã•ES", impressoras: [] }
+              { id: "sub-b2-8", nome: "GERÊNCIA DE VEÍCULOS", impressoras: [] },
+              { id: "sub-b2-9", nome: "DIRETORIA DE OPERAÇÕES", impressoras: [] }
             ]
           },
           {
             id: "setor-bloco-1",
             nome: "BLOCO 1",
             subsetores: [
-              { id: "sub-b1-1", nome: "GERÃŠNCIA DE GESTÃƒO DE PESSOAS", impressoras: [] },
-              { id: "sub-b1-2", nome: "GERÃŠNCIA DE SISTEMAS DE REGISTROS NACIONAIS", impressoras: [] },
+              { id: "sub-b1-1", nome: "GERÊNCIA DE GESTÃO DE PESSOAS", impressoras: [] },
+              { id: "sub-b1-2", nome: "GERÊNCIA DE SISTEMAS DE REGISTROS NACIONAIS", impressoras: [] },
               { id: "sub-b1-3", nome: "RENAVAM", impressoras: [] },
               { id: "sub-b1-4", nome: "MULTAS", impressoras: [] },
               { id: "sub-b1-5", nome: "RENAINF", impressoras: [] },
               { id: "sub-b1-6", nome: "RENACH", impressoras: [] },
               { id: "sub-b1-7", nome: "OUVIDORIA", impressoras: [] },
               { id: "sub-b1-8", nome: "CALL CENTER", impressoras: [] },
-              { id: "sub-b1-9", nome: "NÃšCLEO DE INTELIGÃŠNCIA", impressoras: [] },
+              { id: "sub-b1-9", nome: "NÚCLEO DE INTELIGÊNCIA", impressoras: [] },
               { id: "sub-b1-10", nome: "APOIO CIRETRANS", impressoras: [] },
-              { id: "sub-b1-11", nome: "GERÃŠNCIA DE CIRETRANS", impressoras: [] },
+              { id: "sub-b1-11", nome: "GERÊNCIA DE CIRETRANS", impressoras: [] },
               { id: "sub-b1-12", nome: "DIRETORIA DE CIRETRANS E POSTOS DE ATENDIMENTO", impressoras: [] },
-              { id: "sub-b1-13", nome: "DIRETORIA TÃ‰CNICA", impressoras: [] }
+              { id: "sub-b1-13", nome: "DIRETORIA TÉCNICA", impressoras: [] }
             ]
           },
           {
@@ -5207,27 +5219,27 @@
               { id: "sub-anexo-1", nome: "CETRAN", impressoras: [] },
               { id: "sub-anexo-2", nome: "JARI", impressoras: [] },
               { id: "sub-anexo-3", nome: "ESTATÍSTICAS", impressoras: [] },
-              { id: "sub-anexo-4", nome: "DEFESA E AUTUAÃ‡ÃƒO", impressoras: [] },
+              { id: "sub-anexo-4", nome: "DEFESA E AUTUAÇÃO", impressoras: [] },
               { id: "sub-anexo-5", nome: "CREDENCIAMENTO", impressoras: [] },
-              { id: "sub-anexo-6", nome: "GERÃŠNCIA DE CREDENCIAMENTO", impressoras: [] },
+              { id: "sub-anexo-6", nome: "GERÊNCIA DE CREDENCIAMENTO", impressoras: [] },
               { id: "sub-anexo-7", nome: "CORREGEDORIA", impressoras: [] },
               { id: "sub-anexo-8", nome: "ENGENHARIA DE TRÁFEGO", impressoras: [] },
-              { id: "sub-anexo-9", nome: "EDUCAÃ‡ÃƒO PARA O TRÃ‚NSITO", impressoras: [] },
-              { id: "sub-anexo-10", nome: "LEILÃƒO", impressoras: [] },
-              { id: "sub-anexo-11", nome: "FISCALIZAÃ‡ÃƒO", impressoras: [] },
+              { id: "sub-anexo-9", nome: "EDUCAÇÃO PARA O TRÂNSITO", impressoras: [] },
+              { id: "sub-anexo-10", nome: "LEILÃO", impressoras: [] },
+              { id: "sub-anexo-11", nome: "FISCALIZAÇÃO", impressoras: [] },
               { id: "sub-anexo-12", nome: "BANCA EXAMINADORES", impressoras: [] },
               { id: "sub-anexo-13", nome: "SALA DE PROVAS", impressoras: [] },
-              { id: "sub-anexo-14", nome: "RECEPÃ‡ÃƒO BANCAS", impressoras: [] }
+              { id: "sub-anexo-14", nome: "RECEPÇÃO BANCAS", impressoras: [] }
             ]
           },
           {
             id: "setor-presidencia",
-            nome: "BLOCO DA PRESIDÃŠNCIA",
+            nome: "BLOCO DA PRESIDÊNCIA",
             subsetores: [
-              { id: "sub-pres-1", nome: "ASSESSORIA DE COMUNICAÃ‡ÃƒO", impressoras: [] },
+              { id: "sub-pres-1", nome: "ASSESSORIA DE COMUNICAÇÃO", impressoras: [] },
               { id: "sub-pres-2", nome: "ASSESSORIA DE GABINETE", impressoras: [] },
-              { id: "sub-pres-3", nome: "PRESIDÃŠNCIA", impressoras: [] },
-              { id: "sub-pres-4", nome: "VICE PRESIDÃŠNCIA", impressoras: [] },
+              { id: "sub-pres-3", nome: "PRESIDÊNCIA", impressoras: [] },
+              { id: "sub-pres-4", nome: "VICE PRESIDÊNCIA", impressoras: [] },
               { id: "sub-pres-5", nome: "ASSESSORIA JURÍDICA", impressoras: [] }
             ]
           }
@@ -5456,7 +5468,7 @@
         const results = document.getElementById("publicMaintenanceResults");
         const totalElement = document.getElementById("maintenanceTotal");
         const reviewElement = document.getElementById("maintenanceReview");
-        const ipElement = document.getElementById("maintenanceWithIp");
+        const waitingPartsElement = document.getElementById("maintenanceWaitingParts");
 
         if (!results) return;
 
@@ -5464,25 +5476,17 @@
           ? publicPrinterData
           : [];
 
-        const safe = (value) => String(value || "").replace(/[&<>"']/g, (char) => ({
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#39;"
-        }[char]));
-
         const reviewCount = printers.filter((printer) =>
           String(printer.situacao || "").toLowerCase().includes("revis")
         ).length;
 
-        const ipCount = printers.filter((printer) =>
-          String(printer.enderecoIp || "").trim() !== ""
+        const waitingPartsCount = printers.filter((printer) =>
+          String(printer.situacao || "").toUpperCase().includes("AGUARDANDO")
         ).length;
 
         if (totalElement) totalElement.textContent = String(printers.length);
         if (reviewElement) reviewElement.textContent = String(reviewCount);
-        if (ipElement) ipElement.textContent = String(ipCount);
+        if (waitingPartsElement) waitingPartsElement.textContent = String(waitingPartsCount);
 
         if (!printers.length) {
           results.innerHTML = `
@@ -5493,13 +5497,11 @@
         }
 
         results.innerHTML = printers.map((printer) => {
-          const fabricante = safe(printer.fabricante || "Fabricante não informado");
-          const modelo = safe(printer.modelo || "Modelo não informado");
-          const serie = safe(printer.numeroSerie || "Não cadastrado");
-          const ip = safe(printer.enderecoIp || "Não cadastrado");
-          const setor = safe(printer.setor || "Não informado");
-          const subsetor = safe(printer.subsetor || "Não informado");
-          const situacao = safe(printer.situacao || "Não informada");
+          const fabricante = escapeHtml(printer.fabricante || "Fabricante não informado");
+          const modelo = escapeHtml(printer.modelo || "Modelo não informado");
+          const setor = escapeHtml(printer.setor || "Não informado");
+          const subsetor = escapeHtml(printer.subsetor || "Não informado");
+          const situacao = escapeHtml(printer.situacao || "Não informada");
 
           return `
             <article class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
@@ -5516,14 +5518,6 @@
               </div>
 
               <div class="mt-3 space-y-2 text-sm">
-                <div class="flex justify-between gap-3">
-                  <span class="text-slate-500">Número de série</span>
-                  <span class="text-right font-semibold text-slate-700">${serie}</span>
-                </div>
-                <div class="flex justify-between gap-3">
-                  <span class="text-slate-500">Endereço IP</span>
-                  <span class="text-right font-semibold text-slate-700">${ip}</span>
-                </div>
                 <div class="flex justify-between gap-3">
                   <span class="text-slate-500">Setor</span>
                   <span class="text-right font-semibold text-slate-700">${setor}</span>
@@ -5547,17 +5541,7 @@
             printer.modelo,
             printer.setor,
             printer.subsetor,
-            printer.situacao,
-            printer.ip,
-            printer.enderecoIp,
-            printer.endereco_ip,
-            printer.numeroSerie,
-            printer.numero_serie,
-            printer.serial,
-            printer.serialNumber,
-            printer.patrimonio,
-            printer.numeroPatrimonio,
-            printer.tombamento
+            printer.situacao
           ].join(" ").toLowerCase();
 
           return searchable.includes(search);
@@ -5582,11 +5566,6 @@
           const subsetor = String(printer.subsetor || "Subsetor não informado");
           const situacao = String(printer.situacao || "Não informada");
 
-          const safe = (value) => value.replace(/[&<>"']/g, (char) => ({
-            "&": "&amp;", "<": "&lt;", ">": "&gt;",
-            '"': "&quot;", "'": "&#39;"
-          }[char]));
-
           const statusClass = situacao.toLowerCase().includes("revis")
             ? "bg-emerald-50 text-emerald-700 border-emerald-200"
             : "bg-amber-50 text-amber-700 border-amber-200";
@@ -5595,16 +5574,16 @@
             <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
               <div class="flex items-start justify-between gap-3">
                 <div>
-                  <p class="text-xs font-bold uppercase tracking-wider text-slate-400">${safe(fabricante)}</p>
-                  <h2 class="mt-1 text-lg font-extrabold text-slate-800">${safe(modelo)}</h2>
+                  <p class="text-xs font-bold uppercase tracking-wider text-slate-400">${escapeHtml(fabricante)}</p>
+                  <h2 class="mt-1 text-lg font-extrabold text-slate-800">${escapeHtml(modelo)}</h2>
                 </div>
                 <span class="rounded-full border px-2.5 py-1 text-[11px] font-bold ${statusClass}">
-                  ${safe(situacao)}
+                  ${escapeHtml(situacao)}
                 </span>
               </div>
               <div class="mt-4 space-y-2 border-t border-slate-100 pt-3 text-sm">
-                <p><span class="text-slate-400">Setor:</span> <span class="font-semibold text-slate-700">${safe(setor)}</span></p>
-                <p><span class="text-slate-400">Subsetor:</span> <span class="font-semibold text-slate-700">${safe(subsetor)}</span></p>
+                <p><span class="text-slate-400">Setor:</span> <span class="font-semibold text-slate-700">${escapeHtml(setor)}</span></p>
+                <p><span class="text-slate-400">Subsetor:</span> <span class="font-semibold text-slate-700">${escapeHtml(subsetor)}</span></p>
               </div>
             </article>`;
         }).join("");
@@ -5664,8 +5643,16 @@
           }
 
           const publicData = snapshot.data();
+          // Defesa em profundidade: mesmo se um documento público antigo
+          // ainda tiver série/IP, esses campos nunca chegam à tela pública.
           publicPrinterData = Array.isArray(publicData.impressoras)
-            ? publicData.impressoras
+            ? publicData.impressoras.map((printer) => ({
+                fabricante: printer?.fabricante || "",
+                modelo: printer?.modelo || "",
+                setor: printer?.setor || "",
+                subsetor: printer?.subsetor || "",
+                situacao: printer?.situacao || ""
+              }))
             : [];
 
           renderPublicPrinters();
@@ -5886,8 +5873,6 @@
                 impressoras.push({
                   fabricante: String(imp.fabricante || ""),
                   modelo: String(imp.modelo || ""),
-                  numeroSerie: String(imp.numeroSerie || ""),
-                  enderecoIp: String(imp.enderecoIp || ""),
                   setor: String(setor.nome || ""),
                   subsetor: String(sub.nome || ""),
                   situacao: String(imp.situacao || "")
@@ -5926,8 +5911,12 @@
         return doc(db, "artifacts", appId, "public", "data", "inventario_detran_to", "estado_geral");
       }
 
+      // Retorna { ok: true } só quando gravou na nuvem.
+      // Falha, falta de permissão ou Modo Local retornam ok: false,
+      // para quem chamou não anunciar um salvamento que não aconteceu.
       async function persistState(broadcast = true) {
-        if (isApplyingRemoteSnapshot) return;
+        if (isApplyingRemoteSnapshot) return { ok: false, reason: "snapshot" };
+        let result = { ok: false, reason: "local" };
 
         if (db && currentUser) {
           try {
@@ -5941,7 +5930,7 @@
               currentUser = null;
               showImpriNetLogin("Esta conta não possui perfil de administrador autorizado.");
               setSyncStatus("Acesso não autorizado", "bg-rose-500");
-              return;
+              return { ok: false, reason: "unauthorized" };
             }
 
             setTechnicianName(currentUser.email || currentUser.uid);
@@ -5964,9 +5953,11 @@
             }
 
             setSyncStatus("Nuvem OK", "bg-[#22c55e]");
+            result = { ok: true, reason: "cloud" };
           } catch (err) {
+            console.error("Erro ao salvar no Firebase:", err);
             setSyncStatus("Erro Nuvem", "bg-rose-500");
-            showFeedback("Não foi possível salvar no Firebase. Verifique a conexão.", "error");
+            result = { ok: false, reason: "error" };
           }
         } else {
           setSyncStatus("Modo Local", "bg-amber-400");
@@ -5978,6 +5969,21 @@
           } catch (err) {
             // Ignora erro caso canal não esteja disponível
           }
+        }
+
+        return result;
+      }
+
+      // Mensagem honesta conforme o resultado real do salvamento.
+      function feedbackForPersist(result, successText, localText) {
+        if (result?.ok) {
+          showFeedback(successText, "success");
+        } else if (result?.reason === "local") {
+          showFeedback(localText, "info");
+        } else if (result?.reason === "unauthorized") {
+          showFeedback("Não foi salvo: esta conta não possui perfil de administrador autorizado.", "error");
+        } else {
+          showFeedback("Não foi possível salvar no Firebase. Verifique a conexão e tente salvar novamente.", "error");
         }
       }
 
@@ -6650,7 +6656,7 @@
         lastDuplicateIpMatch = ipMatch;
         if (ipMatch) {
           const modeloInfo = ipMatch.impressora.modelo ? ` (${ipMatch.impressora.modelo})` : "";
-          duplicateIpText.textContent = `âš ï¸ Atenção: o IP ${enderecoIpInput.value.trim()} já está em uso em ${ipMatch.setorNome} - ${ipMatch.subsetorNome}${modeloInfo}.`;
+          duplicateIpText.textContent = `⚠️ Atenção: o IP ${enderecoIpInput.value.trim()} já está em uso em ${ipMatch.setorNome} - ${ipMatch.subsetorNome}${modeloInfo}.`;
           duplicateIpAlert.classList.remove("hidden");
         } else {
           duplicateIpAlert.classList.add("hidden");
@@ -6660,7 +6666,7 @@
         lastDuplicateSerialMatch = serialMatch;
         if (serialMatch) {
           const modeloInfo = serialMatch.impressora.modelo ? ` (${serialMatch.impressora.modelo})` : "";
-          duplicateSerialText.textContent = `âš ï¸ Atenção: o nº de série ${numeroSerieInput.value.trim().toUpperCase()} já está cadastrado em ${serialMatch.setorNome} - ${serialMatch.subsetorNome}${modeloInfo}.`;
+          duplicateSerialText.textContent = `⚠️ Atenção: o nº de série ${numeroSerieInput.value.trim().toUpperCase()} já está cadastrado em ${serialMatch.setorNome} - ${serialMatch.subsetorNome}${modeloInfo}.`;
           duplicateSerialAlert.classList.remove("hidden");
         } else {
           duplicateSerialAlert.classList.add("hidden");
@@ -6721,13 +6727,13 @@
           const itemEl = document.createElement("div");
           itemEl.className = "border border-slate-200 rounded p-2.5 bg-[#f8fafc] space-y-1";
           const changesHtml = (entry.changes || [])
-            .map((c) => `<div class="text-[11px] font-mono text-slate-700">• ${c}</div>`)
+            .map((c) => `<div class="text-[11px] font-mono text-slate-700">• ${escapeHtml(c)}</div>`)
             .join("");
 
           itemEl.innerHTML = `
             <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-[#0b2545]">${entry.actionTitle}</span>
-              <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#134074]/10 text-[#134074]">&#128100; ${entry.tecnico}</span>
+              <span class="font-bold text-[#0b2545]">${escapeHtml(entry.actionTitle)}</span>
+              <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#134074]/10 text-[#134074]">&#128100; ${escapeHtml(entry.tecnico)}</span>
             </div>
             <div class="text-[10px] text-slate-500">${formatTimestampPtBr(entry.timestamp)}</div>
             ${changesHtml}
@@ -7097,8 +7103,12 @@
         }
 
         renderAll(true);
-        await persistState(true);
-        showFeedback(`Impressora salva em ${deptLabel}.`, "success");
+        const persistResult = await persistState(true);
+        feedbackForPersist(
+          persistResult,
+          `Impressora salva em ${deptLabel}.`,
+          `Alteração mantida apenas nesta tela (Modo Local) em ${deptLabel}. Ainda não foi salva na nuvem.`
+        );
       }
 
       printerForm.addEventListener("submit", async (e) => {
@@ -7178,10 +7188,14 @@
         });
 
         renderAll(true);
-        await persistState(true);
+        const persistResult = await persistState(true);
         switchFormTab("dados");
         modeloInput.focus();
-        showFeedback(`Nova ficha criada em ${deptLabel}.`, "info");
+        feedbackForPersist(
+          persistResult,
+          `Nova ficha criada em ${deptLabel}.`,
+          `Nova ficha criada apenas nesta tela (Modo Local) em ${deptLabel}. Ainda não foi salva na nuvem.`
+        );
       });
 
       // Excluir impressora selecionada
@@ -7193,6 +7207,11 @@
 
         const deptLabel = formatDepartamentoLabel(setor, subsetor);
         const label = imp.modelo || imp.enderecoIp || "Impressora";
+
+        const confirmed = window.confirm(
+          `Excluir a impressora "${label}" de ${deptLabel}?\n\nEsta ação remove a ficha do inventário e não pode ser desfeita.`
+        );
+        if (!confirmed) return;
 
         pushHistoryEntry({
           category: "CADASTRO",
@@ -7209,8 +7228,12 @@
         const nextImp = subsetor.impressoras[0];
         state.selectedImpressoraId = nextImp ? nextImp.id : "";
         renderAll(true);
-        await persistState(true);
-        showFeedback("Impressora removida do subsetor.", "info");
+        const persistResult = await persistState(true);
+        feedbackForPersist(
+          persistResult,
+          "Impressora removida do subsetor.",
+          "Impressora removida apenas nesta tela (Modo Local). A exclusão ainda não foi salva na nuvem."
+        );
       });
 
       // Modal rápido para criar Setor ou Subsetor
@@ -7270,8 +7293,6 @@
             departamento: `${nome} - GERAL`,
             changes: [`Setor "${nome}" adicionado ao inventário`]
           });
-
-          showFeedback(`Setor "${nome}" criado.`, "success");
         } else if (quickModalMode === "subsetor") {
           const setor = getActiveSetor();
           const novoSub = {
@@ -7289,13 +7310,19 @@
             departamento: `${setor.nome} - ${nome}`,
             changes: [`Subsetor "${nome}" adicionado em ${setor.nome}`]
           });
-
-          showFeedback(`Subsetor "${nome}" adicionado em ${setor.nome}.`, "success");
         }
 
+        const successText = quickModalMode === "setor"
+          ? `Setor "${nome}" criado.`
+          : `Subsetor "${nome}" adicionado em ${getActiveSetor().nome}.`;
         closeQuickModal();
         renderAll(true);
-        await persistState(true);
+        const persistResult = await persistState(true);
+        feedbackForPersist(
+          persistResult,
+          successText,
+          "Cadastro mantido apenas nesta tela (Modo Local). Ainda não foi salvo na nuvem."
+        );
       });
 
       // Modal de Histórico Geral
@@ -7327,13 +7354,13 @@
 
           const badgeLabel =
             entry.category === "SITUACAO"
-              ? "SITUAÃ‡ÃƒO"
+              ? "SITUAÇÃO"
               : entry.category === "CADASTRO"
                 ? "CADASTRO"
-                : "EDIÃ‡ÃƒO";
+                : "EDIÇÃO";
 
           const changesHtml = (entry.changes || [])
-            .map((c) => `<div class="font-mono text-[11px] text-slate-700">• ${c}</div>`)
+            .map((c) => `<div class="font-mono text-[11px] text-slate-700">• ${escapeHtml(c)}</div>`)
             .join("");
 
           const card = document.createElement("div");
@@ -7342,11 +7369,11 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="px-2 py-0.5 rounded border text-[10px] font-bold ${badgeClass}">${badgeLabel}</span>
-                <span class="font-bold text-[#0b2545]">${entry.actionTitle}</span>
-                <span class="text-slate-600 font-semibold">â€” ${entry.departamento}</span>
+                <span class="font-bold text-[#0b2545]">${escapeHtml(entry.actionTitle)}</span>
+                <span class="text-slate-600 font-semibold">— ${escapeHtml(entry.departamento)}</span>
               </div>
               <span class="text-[11px] font-semibold text-[#134074] bg-white border border-slate-200 rounded-full px-2.5 py-0.5">
-                &#128100; ${entry.tecnico} • ${formatTimestampPtBr(entry.timestamp)}
+                &#128100; ${escapeHtml(entry.tecnico)} • ${formatTimestampPtBr(entry.timestamp)}
               </span>
             </div>
             <div class="pl-1 space-y-0.5">${changesHtml}</div>
@@ -7382,7 +7409,7 @@
           return;
         }
         const lines = [
-          `*HISTÃ“RICO DE ALTERAÃ‡Ã•ES IMPRINET - DETRAN-TO*`,
+          `*HISTÓRICO DE ALTERAÇÕES IMPRINET - DETRAN-TO*`,
           `----------------------------------------`
         ];
         filtered.forEach((entry) => {
@@ -7461,14 +7488,14 @@
           card.innerHTML = `
             <div class="space-y-1">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="font-bold text-[#0b2545]">${item.setorNome} - ${item.subsetorNome}</span>
-                <span class="px-2 py-0.5 rounded border text-[11px] font-bold ${badgeClass}">${item.situacao}</span>
+                <span class="font-bold text-[#0b2545]">${escapeHtml(item.setorNome)} - ${escapeHtml(item.subsetorNome)}</span>
+                <span class="px-2 py-0.5 rounded border text-[11px] font-bold ${badgeClass}">${escapeHtml(item.situacao)}</span>
               </div>
               <div class="text-slate-700 font-mono text-[11px]">
-                <strong>Modelo:</strong> ${item.modelo || "Não informado"} |
-                <strong>Série:</strong> ${item.numeroSerie || "-"} |
-                <strong>IP:</strong> ${item.enderecoIp || "-"} |
-                <strong>MAC:</strong> ${item.enderecoMac || "-"}
+                <strong>Modelo:</strong> ${escapeHtml(item.modelo || "Não informado")} |
+                <strong>Série:</strong> ${escapeHtml(item.numeroSerie || "-")} |
+                <strong>IP:</strong> ${escapeHtml(item.enderecoIp || "-")} |
+                <strong>MAC:</strong> ${escapeHtml(item.enderecoMac || "-")}
               </div>
             </div>
             <button type="button" class="btn-bevel px-2.5 py-1 rounded text-[11px] font-semibold text-[#0b2545] shrink-0 self-start sm:self-center cursor-pointer">
@@ -7516,7 +7543,7 @@
           return;
         }
         const lines = [
-          `*RELATÃ“RIO TÃ‰CNICO DE IMPRESSORAS - DETRAN-TO*`,
+          `*RELATÓRIO TÉCNICO DE IMPRESSORAS - DETRAN-TO*`,
           `Filtro: ${currentRelatorioFilter} (${filtered.length} equipamento(s))`,
           `----------------------------------------`
         ];
@@ -7952,7 +7979,7 @@
             [`IP ${data.ip}`, `${data.modelo} • DETRAN-TO`, "#f5b700", "#facc15"],
             [`MAC ${data.mac}`, "BROTHER • PORTA 9100", "#38bdf8", "#7dd3fc"],
             [data.departamento, "PROPRIETÁRIO: DETRAN", "#10b981", "#6ee7b7"],
-            [`SITUAÃ‡ÃƒO: ${data.situacao}`, "MONITORAMENTO DETRAN-TO", statusBorder, statusAccent]
+            [`SITUAÇÃO: ${data.situacao}`, "MONITORAMENTO DETRAN-TO", statusBorder, statusAccent]
           ];
 
           sprites.forEach((sprite, idx) => {
@@ -8059,7 +8086,7 @@
       }
 
       // =====================================================================
-      // CENA 3D DEDICADA AO CABEÃ‡ALHO SUPERIOR (THREE.JS)
+      // CENA 3D DEDICADA AO CABEÇALHO SUPERIOR (THREE.JS)
       // =====================================================================
       function initHeaderThree() {
         const canvas = document.getElementById("headerThreeCanvas");
@@ -8260,7 +8287,7 @@
         const ambient = new THREE.Group();
         scene.add(ambient);
 
-        /* Ã“rbitas técnicas delicadas */
+        /* Órbitas técnicas delicadas */
         const orbitBlue = new THREE.Mesh(
           new THREE.TorusGeometry(2.35, 0.012, 8, 120),
           new THREE.MeshBasicMaterial({
